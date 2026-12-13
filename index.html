@@ -458,6 +458,12 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 .zoomwrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.85);overflow:auto;-webkit-overflow-scrolling:touch}
 .zoomwrap img{display:block;width:941px;max-width:none;margin:0 auto}
 .zoomwrap .x{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;z-index:41}
+.leave-bg{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 50%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.leave{width:100%;max-width:480px;background:var(--surface);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.leave-k{display:flex;justify-content:center;gap:4px}.leave-k .kabu{width:60px}
+.leave p{margin:0;font-size:14px}
+.leave label{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.leave-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.leave-btns .btn{min-height:46px}
 .draft{font-size:12px;font-weight:700;color:var(--rose);background:var(--rose-soft);padding:6px 10px;border-radius:8px}
 .help{font-size:13.5px;background:var(--sunk);border-radius:12px;padding:12px 14px}
 .help code{font-family:var(--f-body);font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
@@ -2708,8 +2714,38 @@ function fromDiagnosis(h){
 }
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(fromDiagnosis(h))return;current=TASKS.some(t=>t.id===h)||["style","memos","broker"].includes(h)?h:"home";render()});
 
+
+const IN_FRAME=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+const RET_KEY="gfs-al-return";
+function rememberPlace(){try{sessionStorage.setItem(RET_KEY,JSON.stringify({p:current,y:Math.round(scrollY)}))}catch(e){}}
+function restorePlace(){try{const r=JSON.parse(sessionStorage.getItem(RET_KEY)||"null");sessionStorage.removeItem(RET_KEY);
+  if(r&&r.p===current)setTimeout(()=>scrollTo(0,r.y),80)}catch(e){}}
+function leaveTip(url,label){
+  const d=document.createElement("div");d.className="leave-bg";
+  d.innerHTML=`<div class="leave" role="dialog" aria-label="外のページを開く"><div class="leave-k">${kabuImg("tech","hop")}${kabuImg("fund","hop")}</div>
+   <b>${label?`「${esc(label)}」のページを開きます`:"外のページを開きます"}</b>
+   <p>見終わったら、画面の<b>「戻る」（←）</b>でこの画面に戻れます。進み具合やメモはそのまま残ります。</p>
+   <label class="small"><input type="checkbox" id="leaveOff"> 次から表示しない</label>
+   <div class="leave-btns"><button class="btn ghost" data-leave="cancel">やめる</button><button class="btn fill" data-leave="go">開く</button></div></div>`;
+  d.addEventListener("click",ev=>{const b=ev.target.closest("[data-leave]");if(!b&&ev.target!==d)return;
+    if(d.querySelector("#leaveOff").checked)S.leaveTipOff=true;
+    if(b&&b.dataset.leave==="go"){S.leaveTips=(S.leaveTips||0)+1;save();rememberPlace();location.href=url;return}
+    save();d.remove()});
+  document.body.appendChild(d);d.querySelector('[data-leave="go"]').focus();
+}
+document.addEventListener("click",e=>{
+  if(IN_FRAME||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const a=(e.composedPath?e.composedPath():[e.target]).find(n=>n&&n.tagName==="A"&&n.href);
+  if(!a||!/^https?:/.test(a.href)||a.host===location.host)return;
+  a.removeAttribute("target");
+  if(!S.leaveTipOff&&(S.leaveTips||0)<3){e.preventDefault();leaveTip(a.href,(a.textContent||"").replace(/[↗\s]+/g," ").trim().slice(0,30));return}
+  rememberPlace();
+},true);
+window.addEventListener("pageshow",e=>{if(e.persisted)restorePlace()});
+
 const h0=location.hash.slice(1);
 if(!fromDiagnosis(h0)){if(TASKS.some(t=>t.id===h0)||["style","memos","broker"].includes(h0))current=h0;render();}
+restorePlace();
 })();
 </script>
 
