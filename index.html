@@ -531,15 +531,22 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
       if(ans[Q_RULE]===-2)subs.push({id:"kenmo",tag:"ルールとデータで判断したいなら"});
       fill=[];
     }else if(!close){
-      main={id:"hemu",tag:"まずはここから"};
-      if(ans[Q_DIVIDEND]===2)subs.push({id:"ricky",tag:"配当・優待への関心が強いあなたに"});
-      if(ans[Q_TREND]===2)subs.push({id:"takezou",tag:"これから伸びる業界に注目するあなたに"});
-      if(ans[Q_DIVIDEND]>=1)subs.push({id:"ricky",tag:"配当・優待を狙うなら"});
+      if(ans[Q_DIVIDEND]>=1){
+        main={id:"hemu",tag:"配当も見据えて、割安な株をじっくり持ちたいあなたに"};
+        subs.push({id:"ricky",tag:"配当・優待を狙うなら"});
+      }else if(ans[Q_TREND]===2){
+        main={id:"takezou",tag:"これから伸びる業界に注目するあなたに"};
+        subs.push({id:"munemasa",tag:"テーマや業界の絞り込みまで、プロの習慣を身につけたいなら"});
+      }else{
+        main={id:"ichikawa",tag:"まずはここから"};
+        subs.push({id:"munemasa",tag:"投資の習慣を身につけたいなら"});
+      }
       fill=[{id:"munemasa",tag:"投資の習慣を身につけたいなら"}];
     }else{
       if(ans[Q_DIVIDEND]===2)main={id:"ricky",tag:"配当・優待への関心が強いあなたに"};
       else if(ans[Q_TREND]===2)main={id:"takezou",tag:"これから伸びる業界に注目するあなたに"};
       else main={id:"ichikawa",tag:"チャートも気になるあなたに"};
+      if(main.id==="ichikawa")subs.push({id:"munemasa",tag:"投資の習慣を身につけたいなら"});
       if(ans[Q_TREND]===2)subs.push({id:"takezou",tag:"伸びる業界・テーマを探したいなら"});
       if(ans[Q_DIVIDEND]>=1)subs.push({id:"ricky",tag:"配当・優待を狙うなら"});
       subs.push({id:"ichikawa",tag:"チャートも組み合わせたいなら"});
