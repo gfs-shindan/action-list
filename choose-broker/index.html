@@ -479,6 +479,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 .foot{margin-top:28px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .foot button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (hover:hover) and (pointer:fine){a[target="_blank"] .ext::after{content:"（新しいタブで開く）";font-size:.82em;font-weight:500;margin-left:2px}}
 a.next.solo-next{text-decoration:none;color:inherit;margin-top:22px}
 .solo-all{margin:18px 0 0;text-align:center}
 @media (min-width:900px){
@@ -2062,7 +2063,7 @@ document.addEventListener("click",e=>{
   const a=(e.composedPath?e.composedPath():[e.target]).find(n=>n&&n.tagName==="A"&&n.href);
   if(!a||!/^https?:/.test(a.href)||a.host===location.host)return;
   if(matchMedia("(hover:hover) and (pointer:fine)").matches){
-    a.target="_blank";a.rel="noopener";toast("新しいタブで開きます。見終わったら、このタブに戻ってください");return;
+    a.target="_blank";a.rel="noopener";toast("新しいタブで開きます。見終わったら、このタブに戻ってください");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("show"),6000);return;
   }
   a.removeAttribute("target");
   if(!S.leaveTipOff&&(S.leaveTips||0)<3){e.preventDefault();leaveTip(a.href,(a.textContent||"").replace(/[↗\s]+/g," ").trim().slice(0,30));return}
