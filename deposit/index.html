@@ -566,7 +566,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const B=()=>BROKERS[S.broker];
 const isOther=()=>S.broker==="other";
 const bname=()=>B()?B().name:isOther()?(S.brokerName||"お使いの証券会社"):"〇〇証券";
-function ext(href,label,cls){return `<a class="btn ${cls||""}" href="${href}" target="_blank" rel="noopener">${label}<span class="ext">↗</span></a>`}
+function ext(href,label,cls){return `<a class="btn ${cls||""}" href="${href}" target="_blank" rel="noopener" title="外のページを開きます">${label}<span class="ext">↗</span></a>`}
 function points(items,title){return `<div class="points"><h3>💡 ${title||"ポイント"}</h3><ul>${items.map(i=>`<li><span>${i}</span></li>`).join("")}</ul></div>`}
 function helpBox(word){return `<div class="help">分からないときは <code>${esc(bname())} ${word}</code> で検索するのが一番早いです。それでも解決しなければLINEで専任コンサルタントに相談してください。</div>`}
 function brokerOrder(){const ks=Object.keys(BROKERS);return BROKERS[S.broker]?[S.broker,...ks.filter(k=>k!==S.broker)]:ks}
@@ -1317,6 +1317,9 @@ document.addEventListener("click",e=>{
   if(IN_FRAME||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const a=(e.composedPath?e.composedPath():[e.target]).find(n=>n&&n.tagName==="A"&&n.href);
   if(!a||!/^https?:/.test(a.href)||a.host===location.host)return;
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    a.target="_blank";a.rel="noopener";toast("新しいタブで開きます。見終わったら、このタブに戻ってください");return;
+  }
   a.removeAttribute("target");
   if(!S.leaveTipOff&&(S.leaveTips||0)<3){e.preventDefault();leaveTip(a.href,(a.textContent||"").replace(/[↗\s]+/g," ").trim().slice(0,30));return}
   rememberPlace();
