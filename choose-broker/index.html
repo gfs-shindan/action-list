@@ -481,7 +481,6 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){a[target="_blank"] .ext::after{content:"（新しいタブで開く）";font-size:.82em;font-weight:500;margin-left:2px}}
 a.next.solo-next{text-decoration:none;margin-top:22px}
-a.next.top-next{margin-top:2px}
 .solo-all{margin:18px 0 0;text-align:center}
 @media (min-width:900px){
 .app{max-width:860px;padding-inline:32px}
@@ -1957,12 +1956,9 @@ function sdDoneLabel(){const r=S.sdLast;return `${STYLES[r.key].type}（${r.key=
 let current="t1";
 function chapterView(){
   const done=!!S.broker;
-  const nx=c=>`<a class="next solo-next{CLS}" href="../#t2"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`.replace("{CLS}",c);
-  let body=b1();
-  if(done){const k=body.indexOf("</p></div>");if(k>0){const k2=k+10;body=body.slice(0,k2)+nx(" top-next")+body.slice(k2)}}
   return `<div class="dhead"><div class="meta"><span class="chip req">証券会社を決める</span></div><h1>メインの証券口座を決める</h1></div>
-  <section class="howto"><h2>進め方</h2>${body}</section>
-  ${done?nx(""):""}
+  <section class="howto"><h2>進め方</h2>${b1()}</section>
+  ${done?`<a class="next solo-next" href="../#t2"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`:""}
   <p class="small muted solo-all"><a href="../">アクションリスト全体を見る</a></p>`;
 }
 function render(keepScroll){
