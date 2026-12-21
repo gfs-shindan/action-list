@@ -363,6 +363,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 .bk-launch .kabu{width:46px}
 .bk-launch b{display:block;font-family:var(--f-display);font-size:17px;line-height:1.4}
 .bk-launch small{display:block;font-size:12.5px;opacity:.9}
+.bk-launch .bk-go{display:none}
 .swb{background:var(--teal-soft);border:0;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
 .hud-broker{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--teal-soft);border:0;border-radius:12px;padding:8px 14px;font-size:13.5px;text-align:left;margin-top:6px}
 .dhead+.swb{margin-top:10px}
@@ -482,11 +483,22 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 @media (hover:hover) and (pointer:fine){a[target="_blank"] .ext::after{content:"（新しいタブで開く）";font-size:.82em;font-weight:500;margin-left:2px}}
 
 @media (min-width:900px){
-body.wide-t1 .app{max-width:1080px;padding-inline:32px}
+body.wide-t1 .app{max-width:1040px;padding-inline:32px}
 body.wide-t1 .bar{margin-inline:-32px;padding-inline:32px}
 body.wide-t1 .dhead h1{font-size:30px}
-body.wide-t1 .brokers{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.wide-t1 .brokers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 body.wide-t1 .brokers .bcard:last-child{grid-column:1/-1}
+body.wide-t1 .brokers .bcard:not(:last-child){background:var(--surface);padding:18px 20px;border-width:2px}
+body.wide-t1 .brokers .bcard:not(:last-child) .bh h3{font-size:19px}
+body.wide-t1 .brokers .bcard:not(:last-child) ul{font-size:15px}
+body.wide-t1 .bk-launch{grid-template-columns:auto 1fr auto;gap:20px;padding:22px 28px;border-radius:18px;box-shadow:0 6px 18px rgba(18,111,150,.28);cursor:pointer}
+body.wide-t1 .bk-launch .kabu{width:60px}
+body.wide-t1 .bk-launch b{font-size:21px}
+body.wide-t1 .bk-launch small{font-size:14px}
+body.wide-t1 .bk-launch .bk-go{display:inline-block;background:#fff;color:#0B7D6B;font-weight:800;font-size:16px;border-radius:999px;padding:12px 24px;white-space:nowrap}
+body.wide-t1 .bk-launch:hover{filter:brightness(1.06)}
+body.wide-t1 a.next.solo-next{max-width:none;margin:32px 0 0;padding:22px 28px}
+body.wide-t1 a.next.solo-next .t{font-size:22px}
 }
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.15}}
 @media (min-width:1400px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.3}}
@@ -2650,7 +2662,7 @@ function brokerHost(){
   });
   return bkHost;
 }
-function brokerLaunch(){return `<button class="bk-launch" data-go="broker"><span class="duo">${kabuImg("tech")}${kabuImg("fund")}</span><span><b>証券口座タイプ診断で決める</b><small>3つの質問に答えると、合いそうな候補がわかります（約1分）</small></span></button>`}
+function brokerLaunch(){return `<button class="bk-launch" data-go="broker"><span class="duo">${kabuImg("tech")}${kabuImg("fund")}</span><span><b>証券口座タイプ診断で決める</b><small>3つの質問に答えると、合いそうな候補がわかります（約1分）</small></span><span class="bk-go">ここをクリックして診断する →</span></button>`}
 function sdDone(){return !!(S.sdLast&&STYLES[S.sdLast.key])}
 function sdDoneLabel(){const r=S.sdLast;return `${STYLES[r.key].type}（${r.key==="tech"?"テクニカル "+r.pa:"ファンダメンタルズ "+r.pb}%）`}
 
