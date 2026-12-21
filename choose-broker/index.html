@@ -483,25 +483,26 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 @media (hover:hover) and (pointer:fine){a[target="_blank"] .ext::after{content:"（新しいタブで開く）";font-size:.82em;font-weight:500;margin-left:2px}}
 
 @media (min-width:900px){
-body.wide-t1 .app{max-width:1040px;padding-inline:32px}
-body.wide-t1 .bar{margin-inline:-32px;padding-inline:32px}
-body.wide-t1 .dhead h1{font-size:30px}
-body.wide-t1 .brokers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-body.wide-t1 .brokers .bcard:last-child{grid-column:1/-1}
-body.wide-t1 .brokers .bcard:not(:last-child){background:var(--surface);padding:18px 20px;border-width:2px}
-body.wide-t1 .brokers .bcard:not(:last-child) .bh h3{font-size:19px}
+body.wide-ch .app{max-width:1040px;padding-inline:32px}
+body.wide-ch .bar{margin-inline:-32px;padding-inline:32px}
+body.wide-ch .dhead h1{font-size:30px}
+body.wide-ch .brokers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body.wide-t1 .brokers .bcard:not(:last-child),body.wide-t2 .brokers .bcard{background:var(--surface);padding:18px 20px;border-width:2px}
+body.wide-t1 .brokers .bcard:not(:last-child) .bh h3,body.wide-t2 .brokers .bcard .bh h3{font-size:19px}
 body.wide-t1 .brokers .bcard:not(:last-child) ul{font-size:15px}
-body.wide-t1 .bk-launch{grid-template-columns:auto 1fr auto;gap:20px;padding:22px 28px;border-radius:18px;box-shadow:0 6px 18px rgba(18,111,150,.28);cursor:pointer}
-body.wide-t1 .bk-launch .kabu{width:60px}
-body.wide-t1 .bk-launch b{font-size:21px}
-body.wide-t1 .bk-launch small{font-size:14px}
-body.wide-t1 .bk-launch .bk-go{display:inline-block;background:#fff;color:#0B7D6B;font-weight:800;font-size:16px;border-radius:999px;padding:12px 24px;white-space:nowrap}
-body.wide-t1 .bk-launch:hover{filter:brightness(1.06)}
-body.wide-t1 a.next.solo-next{max-width:none;margin:32px 0 0;padding:22px 28px}
-body.wide-t1 a.next.solo-next .t{font-size:22px}
+body.wide-t1 .brokers .bcard:last-child{grid-column:1/-1}
+body.wide-ch .bk-launch{grid-template-columns:auto 1fr auto;gap:20px;padding:22px 28px;border-radius:18px;box-shadow:0 6px 18px rgba(18,111,150,.28);cursor:pointer}
+body.wide-ch .bk-launch .kabu{width:60px}
+body.wide-ch .bk-launch b{font-size:21px}
+body.wide-ch .bk-launch small{font-size:14px}
+body.wide-ch .bk-launch .bk-go{display:inline-block;background:#fff;color:#0B7D6B;font-weight:800;font-size:16px;border-radius:999px;padding:12px 24px;white-space:nowrap}
+body.wide-ch .bk-launch:hover{filter:brightness(1.06)}
+body.wide-ch a.next.solo-next{max-width:none;margin:32px 0 0;padding:22px 28px}
+body.wide-ch a.next.solo-next .t{font-size:22px}
 }
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.15}}
-@media (min-width:1400px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.3}}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){body.wide-ch .app{zoom:1.15}}
+@media (min-width:1400px) and (hover:hover) and (pointer:fine){body.wide-ch .app{zoom:1.3}}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 .prelec{margin-top:14px}.prelec-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px}
 .solo-all{margin:18px 0 0;text-align:center}
@@ -1980,15 +1981,16 @@ function chapterView(){
   return `<div class="dhead"><div class="meta"><span class="chip req">証券会社を決める</span></div><h1>メインの証券口座を決める</h1></div>
   <div class="prelec-wrap"><div class="help prelec"><b>決める目安</b><p class="small" style="margin:6px 0 0">必修講義の「オリエンテーション」から「目標の設定と手段の把握」までの間に決めておくと、このあとの講義と行動がスムーズにつながります。</p></div><div class="help prelec"><b>先に見ておくと進めやすい講義</b><p class="small" style="margin:6px 0 10px">口座の仕組みがよく分からないときは、先にこの動画を見ておくと選びやすくなります。</p><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5186" target="_blank" rel="noopener" title="外のページを開きます">証券口座とは？<span class="ext">↗</span></a><span class="small muted">口座を開く前に、仕組みをざっくり知るための動画です。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div></div>
   <section class="howto"><h2>進め方</h2>${b1()}</section>
-  ${done?`<a class="next solo-next" href="../#t2"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`:""}
+  ${done?`<a class="next solo-next" href="../open-account/"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`:""}
   <p class="small muted solo-all"><a href="../">アクションリスト全体を見る</a></p>`;
 }
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-mark]");if(a){S.ans[a.dataset.mark]="yes";save()}});
 function render(keepScroll){
   if(current!=="broker")current="t1";
   const t=TASKS.find(x=>x.id===current);
   if(current==="broker"){const h=brokerHost();$("#view").innerHTML=`<button class="back" data-go="t1">← 証券会社を決めるに戻る</button>`;$("#view").appendChild(h);if(!keepScroll&&bkApp)bkApp.open()}
   else $("#view").innerHTML=chapterView();
-  document.body.classList.toggle("wide-t1",current==="t1");
+  document.body.classList.toggle("wide-ch",current==="t1"||current==="t2");document.body.classList.toggle("wide-t1",current==="t1");document.body.classList.toggle("wide-t2",current==="t2");
   if(!keepScroll)window.scrollTo(0,0);
 }
 function go(id){current=id==="broker"?"broker":"t1";sheetId="";swOpen=false;try{history.replaceState(null,"",id&&id!=="home"?"#"+id:location.pathname+location.search)}catch(e){}render()}
