@@ -480,18 +480,25 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.4
 .foot button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:12px;padding:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){a[target="_blank"] .ext::after{content:"（新しいタブで開く）";font-size:.82em;font-weight:500;margin-left:2px}}
+
+@media (min-width:900px){
+body.wide-t1 .app{max-width:1080px;padding-inline:32px}
+body.wide-t1 .bar{margin-inline:-32px;padding-inline:32px}
+body.wide-t1 .dhead h1{font-size:30px}
+body.wide-t1 .t1grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+body.wide-t1 .t1col{display:flex;flex-direction:column;gap:18px;min-width:0}
+body.wide-t1 .t1col .brokers{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.wide-t1 .t1col .brokers .bcard:last-child{grid-column:1/-1}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.15}}
+@media (min-width:1400px) and (hover:hover) and (pointer:fine){body.wide-t1 .app{zoom:1.3}}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 .prelec{margin-top:14px}.prelec-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px}
 .solo-all{margin:18px 0 0;text-align:center}
 @media (min-width:900px){
-.app{max-width:860px;padding-inline:32px}
-.bar{margin-inline:-32px;padding-inline:32px}
-.dhead h1{font-size:30px}
 a.next.solo-next{max-width:620px;margin:32px 0 0 auto}
-}
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
-.app{zoom:1.15}
-.toast{font-size:16px;padding:12px 20px}
+.prelec-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.prelec-wrap>.help:only-child{grid-column:1/-1}
 }
 </style>
 
@@ -1961,10 +1968,19 @@ function sdDoneLabel(){const r=S.sdLast;return `${STYLES[r.key].type}（${r.key=
 
 
 let current="t1";
+const WIDE_T1=matchMedia("(min-width:900px)");
+WIDE_T1.addEventListener("change",()=>render(true));
+function colsT1(){
+  const h=$(".howto");if(!h||h.querySelector(".t1grid"))return;
+  const kids=[...h.children].slice(1),i=kids.findIndex(e=>e.querySelector&&e.querySelector(".brokers"));if(i<0)return;
+  const L=document.createElement("div"),R=document.createElement("div");L.className=R.className="t1col";
+  kids.forEach((e,k)=>(k<i?L:R).appendChild(e));
+  const g=document.createElement("div");g.className="t1grid";g.append(L,R);h.appendChild(g);
+}
 function chapterView(){
   const done=!!S.broker;
   return `<div class="dhead"><div class="meta"><span class="chip req">証券会社を決める</span></div><h1>メインの証券口座を決める</h1></div>
-  <div class="help prelec"><b>決める目安</b><p class="small" style="margin:6px 0 0">必修講義の「オリエンテーション」から「目標の設定と手段の把握」までの間に決めておくと、このあとの講義と行動がスムーズにつながります。</p></div><div class="help prelec"><b>先に見ておくと進めやすい講義</b><p class="small" style="margin:6px 0 10px">口座の仕組みがよく分からないときは、先にこの動画を見ておくと選びやすくなります。</p><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5186" target="_blank" rel="noopener" title="外のページを開きます">証券口座とは？<span class="ext">↗</span></a><span class="small muted">口座を開く前に、仕組みをざっくり知るための動画です。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div>
+  <div class="prelec-wrap"><div class="help prelec"><b>決める目安</b><p class="small" style="margin:6px 0 0">必修講義の「オリエンテーション」から「目標の設定と手段の把握」までの間に決めておくと、このあとの講義と行動がスムーズにつながります。</p></div><div class="help prelec"><b>先に見ておくと進めやすい講義</b><p class="small" style="margin:6px 0 10px">口座の仕組みがよく分からないときは、先にこの動画を見ておくと選びやすくなります。</p><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5186" target="_blank" rel="noopener" title="外のページを開きます">証券口座とは？<span class="ext">↗</span></a><span class="small muted">口座を開く前に、仕組みをざっくり知るための動画です。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div></div>
   <section class="howto"><h2>進め方</h2>${b1()}</section>
   ${done?`<a class="next solo-next" href="../#t2"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`:""}
   <p class="small muted solo-all"><a href="../">アクションリスト全体を見る</a></p>`;
@@ -1974,6 +1990,7 @@ function render(keepScroll){
   const t=TASKS.find(x=>x.id===current);
   if(current==="broker"){const h=brokerHost();$("#view").innerHTML=`<button class="back" data-go="t1">← 証券会社を決めるに戻る</button>`;$("#view").appendChild(h);if(!keepScroll&&bkApp)bkApp.open()}
   else $("#view").innerHTML=chapterView();
+  document.body.classList.toggle("wide-t1",current==="t1");if(current==="t1"&&WIDE_T1.matches)colsT1();
   if(!keepScroll)window.scrollTo(0,0);
 }
 function go(id){current=id==="broker"?"broker":"t1";sheetId="";swOpen=false;try{history.replaceState(null,"",id&&id!=="home"?"#"+id:location.pathname+location.search)}catch(e){}render()}
