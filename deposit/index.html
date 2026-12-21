@@ -726,6 +726,11 @@ function kabuGuide(text,ok){return `<div class="kguide ${ok?"ok":""}"><span clas
 function b2(){
   const prep=(S.checks.t2prep||[]).length;
   return `${kabuGuide(prep>=5?"そろいました！あとは下の手順のとおりに申し込むだけです":prep?`いい調子です。そろえておくものは、あと${5-prep}つです`:"まずは動画で仕組みを見て、そろえておくものをチェックしてみましょう",prep>=5)}
+  <div class="help why"><b>なぜ最初に、口座を開設するの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>株を買ったり売ったりするには、証券会社に「証券口座」を開設しておく必要があります</li>
+    <li>申し込みのあとに審査があり、使えるようになるまで数日かかることがあります。先に申し込んでおくと、このあとの入金や買い方に、すぐ進めます</li>
+    <li>口座を開設して、お金を入れる（入金する）と、株を買えるようになります</li></ul></div>
   <div class="block"><h3>まずは「証券口座とは？」を確認</h3>
    <a class="vcard" href="${LINKS.accountVideo}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">説明動画</span><b>証券口座とは？</b><small>口座開設の前に、仕組みをざっくり把握しましょう。</small></span></a></div>
   ${selfcheck("t2prep","申し込む前に、手元にそろえておくもの",[
