@@ -1416,6 +1416,11 @@ function lectureBox(t){
 
 function b1(){
   return `${S.broker?kabuGuide(`メインの証券会社は${esc(bname())}ですね！決まったら、次は口座開設に進みましょう`,true):kabuGuide("迷ったら、診断で合いそうな証券会社を見つけてみましょう。1分くらいで終わります",false)}
+  <div class="help why"><b>なぜ最初に、メインの証券会社を決めるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>この会社で口座を開くので、次の「口座開設」の申し込み先が決まります</li>
+    <li>決めると、このあとの開設・入金・買い方の案内が、選んだ会社の画面に合わせて切り替わります</li>
+    <li>会社によって、操作画面や手順が違います。先に決めておくと、手順を探し回らずに進められます</li></ul></div>
   <div class="block"><p class="lead">3つの質問に答えると、楽天証券・SBI証券・マネックス証券から、あなたに合いそうな候補がわかります（1分ほど）。</p>${brokerLaunch()}</div>
   <div class="block"><h3>自分で選ぶ場合</h3>
   <div class="brokers">${Object.entries(BROKERS).map(([k,b])=>`
@@ -1958,7 +1963,7 @@ let current="t1";
 function chapterView(){
   const done=!!S.broker;
   return `<div class="dhead"><div class="meta"><span class="chip req">証券会社を決める</span></div><h1>メインの証券口座を決める</h1></div>
-  <div class="help prelec"><b>先に見ておくと進めやすい講義（任意）</b><p class="small" style="margin:6px 0 10px">口座の仕組みがよく分からないときは、先にこの動画を見ておくと選びやすくなります。</p><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5186" target="_blank" rel="noopener" title="外のページを開きます">証券口座とは？<span class="ext">↗</span></a><span class="small muted">口座を開く前に、仕組みをざっくり知るための動画です。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div>
+  <div class="help prelec"><b>先に見ておくと進めやすい講義</b><p class="small" style="margin:6px 0 10px">口座の仕組みがよく分からないときは、先にこの動画を見ておくと選びやすくなります。</p><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5186" target="_blank" rel="noopener" title="外のページを開きます">証券口座とは？<span class="ext">↗</span></a><span class="small muted">口座を開く前に、仕組みをざっくり知るための動画です。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div>
   <section class="howto"><h2>進め方</h2>${b1()}</section>
   ${done?`<a class="next solo-next" href="../#t2"><span class="eyebrow">決めたら</span><span class="t">つぎは：証券口座を開設する</span><span class="arrow">→</span></a>`:""}
   <p class="small muted solo-all"><a href="../">アクションリスト全体を見る</a></p>`;

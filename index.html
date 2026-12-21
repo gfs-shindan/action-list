@@ -2101,6 +2101,11 @@ function lectureBox(t){
 
 function b1(){
   return `${S.broker?kabuGuide(`メインの証券会社は${esc(bname())}ですね！決まったら、次は口座開設に進みましょう`,true):kabuGuide("迷ったら、診断で合いそうな証券会社を見つけてみましょう。1分くらいで終わります",false)}
+  <div class="help why"><b>なぜ最初に、メインの証券会社を決めるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>この会社で口座を開くので、次の「口座開設」の申し込み先が決まります</li>
+    <li>決めると、このあとの開設・入金・買い方の案内が、選んだ会社の画面に合わせて切り替わります</li>
+    <li>会社によって、操作画面や手順が違います。先に決めておくと、手順を探し回らずに進められます</li></ul></div>
   <div class="block"><p class="lead">3つの質問に答えると、楽天証券・SBI証券・マネックス証券から、あなたに合いそうな候補がわかります（1分ほど）。</p>${brokerLaunch()}</div>
   <div class="block"><h3>自分で選ぶ場合</h3>
   <div class="brokers">${Object.entries(BROKERS).map(([k,b])=>`
