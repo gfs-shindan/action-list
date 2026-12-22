@@ -525,6 +525,11 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzdev{display:flex;gap:6px}.wzdev button{flex:1;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
 .wzdev button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
 .wznav{display:flex;gap:10px;justify-content:space-between}.wznav .btn{min-height:46px}.wznav .wznext{flex:1}.wznav .btn:disabled{opacity:.35;cursor:default}
+.wzmock{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wzmock .mk{width:min(100%,320px);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:center;font-size:13.5px}
+.wzmock .mk span{border:1.5px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
+.wzmock .mk span.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800}
+.wzmock figcaption{font-size:11.5px;color:var(--muted)}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 @media (min-width:900px){
 .app{max-width:1080px;padding-inline:32px}
@@ -764,8 +769,54 @@ function wzOpenLinks(kind){
   const sp=b.open.sp?ext(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):"",pc=b.open.pc?ext(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):"";
   return `<div class="acts">${sp}${pc}</div>`;
 }
+
+function mock(title,btns,pick){
+  return `<figure class="wzmock"><div class="mk"><b>${title}</b>${btns.map((x,i)=>`<span class="${i===pick?"on":""}">${x}</span>`).join("")}</div><figcaption>画面のイメージです（実物とは見た目が違います）</figcaption></figure>`;
+}
+function rakutenSteps(route){
+  const card=route==="card",paper=route==="none",doc=paper?"マイナンバー入りの住民票":"通知カード";
+  const asof=`<p class="small muted">2026年12月22日時点の楽天証券の案内をもとにしています。画面の順番や名前は変わることがあります。</p>`;
+  const b=BROKERS.rakuten;
+  const start={t:"楽天証券の「口座開設」を押す",b:`<p>申し込みは楽天証券のページで行います。開いたら<b>「口座開設」</b>を押し、楽天会員かどうかを選びます。この画面は閉じずに、次の手順を見ながら進めてください。</p>${mock("新規口座開設",["楽天会員の方","楽天会員でない方"],-1)}<div class="acts">${b.open.sp?ext(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):""}${b.open.pc?ext(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):""}</div>${asof}`};
+  const method={t:"本人確認の方法を選ぶ",b:card?`<p><b>「スマホ撮影で本人確認」</b>を選びます。あとでマイナンバーを登録する手間がなく、早ければ翌営業日に開設されます。</p>${mock("本人確認の方法",["スマホ撮影で本人確認","アプリでマイナンバーカードを読み取り","書類アップロードで本人確認"],0)}`
+    :`<p><b>「書類アップロードで本人確認」</b>を選びます。スマホでもパソコンでもできます。開設まで約5営業日です。</p>${mock("本人確認の方法",["スマホ撮影で本人確認","アプリでマイナンバーカードを読み取り","書類アップロードで本人確認"],2)}<p class="small muted">運転免許証がある方は「スマホ撮影で本人確認」も選べます。その場合は、初期設定のときにマイナンバーを登録します。</p>`};
+  const kind={t:"口座の種類とNISAを選ぶ",b:`<ul><li>口座の種類は<b>「特定口座・源泉徴収あり」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li>
+    <li>NISAは、ここで一緒に申し込めます<br><span class="small muted">ほかの会社ですでにNISA口座がある方は、証券口座だけでOKです</span></li>
+    <li>配当の受け取り方を聞かれたら<b>「株式数比例配分方式」</b><br><span class="small muted">ほかの証券会社の設定も、この内容に変わります</span></li></ul>`};
+  const trade=[
+    {t:"取引暗証番号を決める",b:`<p>注文や出金で使う番号です。誕生日やログインIDなど、推測されやすいものは避けます。</p>${mock("取引暗証番号の登録",["取引暗証番号を入力","登録する"],1)}`},
+    {t:"アンケートに答える",b:`<p>投資の経験や目的などを答えます。回答は必須です。今の状況をそのまま選べば大丈夫です。</p>`},
+    {t:"勤務先を登録する",b:`<p>職業を選び、勤務先・部署・役職を入力します。上場会社との関係を聞かれたら、当てはまるものを選びます。</p>`},
+    {t:"国籍を登録する",b:`<p>国籍と、税金を納めている国を確認します。日本だけの方は、その確認に<b>「はい」</b>を選びます。</p>`}];
+  const check={t:"取引を始める前に確認する",done:true,b:`<ul><li>ログインできる</li><li>初期設定が終わった</li><li>マイナンバーの登録が終わった（未登録・審査中ではない）</li></ul><p><b>全部できたら、このステージはクリアです。</b></p><p class="small muted">初期設定は、スマホのアプリ（iSPEED・iGrow）ではなく、ウェブの画面で行います。</p>`};
+  if(card)return [
+    {t:"マイナンバーカードと暗証番号を用意する",b:`<p>有効期限内で、氏名・住所が今のままかを確かめます。</p><p>カードのICチップを読み取るときは、<b>署名用電子証明書の暗証番号</b>（英数字6〜16文字、英字は大文字）を使います。5回続けて間違えると読み取れなくなるので、分からないときは入力を続けないでください。</p>${gim("i1","マイナンバーカードの見本")}`},
+    start,method,
+    {t:"マイナンバーカードを撮影する",b:`<p>画面の案内に合わせて、スマホのカメラでカードを撮影します。ICチップを読み取る場合は、暗証番号を入力して、カードにスマホを当てます。5秒ほど動かさずに待ちます。</p>${gim("i6","本人確認のしかた")}<p class="small muted">読み取りの位置は、スマホの機種で違います。</p>`},
+    {t:"顔写真を撮影する",b:`<p>画面の枠に顔を合わせて撮影します。明るい場所で撮るのがおすすめです。</p>`},
+    {t:"お客様情報を入力して、パスワードを決める",b:`<p>氏名・住所などを入力します。ICチップを読み取った場合は、氏名・性別・生年月日・住所が自動で入ります。途中で<b>ログインパスワード</b>を決めるので、忘れないように控えます。</p>`},
+    kind,
+    {t:"ログインIDをメールで受け取る",b:`<p>審査が終わると、ログインIDがメールで届きます（早ければ翌営業日）。IDは変更できないので、保管しておきます。</p>${mock("受信メール",["差出人：service@rakuten-sec.co.jp","ログインIDのお知らせ"],-1)}<p class="small muted">届かないときは、迷惑メールのフォルダと、登録したメールアドレスを確認します。</p>`},
+    {t:"ログインする",b:`<p>楽天証券のホームページの<b>「ログイン」</b>から、届いたログインIDと、自分で決めたパスワードを入力します。</p>${mock("楽天証券 ログイン",["ログインID","パスワード","ログイン"],2)}`},
+    ...trade,check];
+  const sp=wzDev()==="sp";
+  return [start,method,
+    {t:"書類をアップロードする",b:`<p>${doc}と、運転免許証などの本人確認書類を、撮影するか画像を選んで送ります。</p>${mock("本人確認書類のアップロード",["ファイルを選択・カメラを起動","次へ"],0)}<p class="small muted">${paper?"住民票は、発行から6か月以内のものを使います。":"通知カードは、氏名・住所が今のままの場合に使えます。"}</p>`},
+    {t:"お客様情報を入力する",b:`<p>氏名・住所などを、書類と同じ内容で入力します。</p>`},
+    kind,
+    {t:"ログイン情報を郵便で受け取る",b:`<p>約5営業日で、ログインIDと初期パスワードが<b>簡易書留（転送不要）</b>で届きます。今住んでいる住所で受け取ります。</p>${gim("i26","書類が届く")}`},
+    {t:"ログインして、パスワードを変更する",b:`<p>届いたログインIDと初期パスワードで<b>「ログイン」</b>し、自分のパスワードに変更します。</p>${mock("楽天証券 ログイン",["ログインID","初期パスワード","ログイン"],2)}`},
+    ...trade,
+    {t:"マイナンバー登録：提出方法を選ぶ",dev:1,b:sp?`<p>「住民票・通知カードを提出したい方」の<b>「次へ進む」</b>を押します。</p>${gim("i12","提出方法の選択（スマホ）",RCAP)}`:`<p>「住民票・通知カードを提出したい方」の<b>「アップロード画面へ」</b>を押します。</p>${gim("i13","提出方法の選択（パソコン）",RCAP)}`},
+    {t:"マイナンバー登録：書類の画像を選ぶ",dev:1,b:`<p>${doc}を撮影するか、画像を選びます。</p>${sp?gim("i14","ファイルを選択・カメラを起動",RCAP):gim("i19","ファイルを選択",RCAP)}<p class="small muted">画像の形式はJPG・PNGなど、1ファイル6MBまでです。画面例はカードの画像ですが、ご自身の書類を送ります。</p>`},
+    {t:"マイナンバー登録：画像を確認して進む",dev:1,b:`<p>文字がはっきり写っているか確認して、次へ進みます。</p>${sp?gim("i15","画像の確認",RCAP)+gim("i16","マイナンバー入力へ",RCAP):gim("i20","画像の確認",RCAP)}`},
+    {t:"マイナンバー登録：12桁の番号を入力する",dev:1,b:`<p>番号を入力して、<b>「登録する」</b>を押します。</p>${sp?gim("i17","マイナンバーの入力",RCAP):gim("i21","マイナンバーの入力",RCAP)}`},
+    {t:"マイナンバー登録：完了を確認する",b:`<p>この表示が出れば、提出は完了です。</p>${gim("i18","アップロード完了",RCAP)}`},
+    check];
+}
 function wzOpenSteps(){
   const k=wzKind(),route=S.mn,paper=route==="none";
+  if(k==="rakuten")return rakutenSteps(route);
   const open={t:"申込ページを開く",b:`<p>ここだけは、証券会社の申込ページで操作します。開いたら、この画面に戻って次の手順を確認してください。</p>${wzOpenLinks(k)}`};
   const input={t:"申込内容を入力する（迷いやすいところ）",b:`<ul>
     <li>口座の種類は<b>「特定口座・源泉徴収あり」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li>
@@ -781,14 +832,6 @@ function wzOpenSteps(){
     open,input,
     {t:"スマホで本人確認をする",b:`<p>ICチップの読み取り、または書類の撮影をします。暗証番号の入力を求められたら、入力します。</p>${gim("i6","本人確認のしかた")}<p class="small muted">スマホで手続きできないときは、各社の別の本人確認の方法を使います。</p>`},
     notice,setup,check];
-  if(k==="rakuten")return [open,input,
-    {t:"ログインIDを受け取る",b:`<p><b>口座を開設しただけでは、まだ取引できません。</b>このあとマイナンバーの登録が必要です。IDはメールか郵送で届きます。</p>${gim("i29","ログインIDのお知らせ")}`},
-    {t:"ログインして、提出方法を選ぶ",dev:1,b:wzDev()==="sp"?`<p>「住民票・通知カードを提出したい方」の<b>「次へ進む」</b>を押します。</p>${gim("i12","提出方法の選択（スマホ）",RCAP)}`:`<p>「住民票・通知カードを提出したい方」の<b>「アップロード画面へ」</b>を押します。</p>${gim("i13","提出方法の選択（パソコン）",RCAP)}`},
-    {t:"書類の画像を選ぶ",dev:1,b:`<p>${paper?"住民票":"通知カード"}を撮影するか、画像を選びます。</p>${wzDev()==="sp"?gim("i14","ファイルを選択・カメラを起動",RCAP):gim("i19","ファイルを選択",RCAP)}<p class="small muted">画面例はカードの画像ですが、ご自身の書類を提出します。</p>`},
-    {t:"画像を確認して進む",dev:1,b:`<p>画像がはっきり写っているか確認して、<b>「マイナンバー入力へ」</b>を押します。</p>${wzDev()==="sp"?gim("i15","画像の確認",RCAP)+gim("i16","マイナンバー入力へ",RCAP):gim("i20","画像の確認",RCAP)}`},
-    {t:"12桁の番号を登録する",dev:1,b:`<p>マイナンバー（12桁）を入力して、<b>「登録する」</b>を押します。</p>${wzDev()==="sp"?gim("i17","マイナンバーの入力",RCAP):gim("i21","マイナンバーの入力",RCAP)}`},
-    {t:"アップロード完了を確認する",b:`<p>この表示が出れば、提出は完了です。審査と登録の完了を確認してから、取引の準備に進みます。</p>${gim("i18","アップロード完了",RCAP)}`},
-    setup,check];
   if(k==="sbi")return [open,input,
     {t:"口座開設状況の画面にログインする",b:`<p>申し込みのあと、口座開設状況の画面へログインします。</p>${gim("i5","SBI証券の通知の例","SBI証券の通知の例")}`},
     {t:"書類の画像を提出する",b:`<p><b>「通知カードまたはマイナンバー記載の住民票」</b>を選んで、保存した画像を提出します。画像は2種類（${docs}）です。</p>${route==="notice"?gim("i2","通知カードの見本"):""}${gim("i7","運転免許証の見本")}`},
