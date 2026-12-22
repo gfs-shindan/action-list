@@ -546,6 +546,7 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzgal figure:only-child{margin:0 auto}.wzgal figcaption{font-size:13px;font-weight:800;color:var(--teal)}
 .wzgal img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .wzfig.wzshot.wide img{width:100%;max-width:560px}
+.rec{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 @media (min-width:900px){
 .app{max-width:1080px;padding-inline:32px}
@@ -800,10 +801,10 @@ function rakutenSteps(route){
     <p><b>2. 楽天会員かどうかで、どちらかを押す</b></p>${pic(25,"楽天会員の方・楽天会員ではない方の選択","オレンジの枠の、当てはまるほうを押します")}
     <ul><li><b>楽天会員の方</b>：ログインすると、楽天会員に登録しているメールアドレスにメールが届きます</li><li><b>楽天会員ではない方</b>：メールアドレスを入力すると、そのアドレスにメールが届きます</li></ul>
     <p><b>3. 届いたメールのURLを押して、本人確認へ進む</b><br><span class="small muted">差出人は service@rakuten-sec.co.jp です。iPhoneはSafari、AndroidはChromeで開きます</span></p>${pic(26,"楽天証券から届くメール","オレンジの枠のURLを押します（URLは人によって違うため、黒塗りにしています）")}<p class="small muted">URLは7日で使えなくなります。過ぎた場合は、最初から申し込み直します。</p><p class="small muted">この画面は閉じずに、手順を見ながら進めてください。2026年12月の画面です。</p>`};
-  const identity=card?{t:"本人確認をする",b:`<ol><li><b>「スマホ撮影で本人確認」</b>を選ぶ</li><li><b>「マイナンバーカード」</b>を確かめ、注意事項にチェックして<b>「次へ進む」</b></li><li>画面の案内に合わせて、<b>マイナンバーカード</b>と<b>ご自身の顔</b>を撮影する</li></ol>${gallery([[4,"書類を選んで、チェックする"]])}`}
+  const identity=card?{t:"本人確認をする",b:`${scr("本人確認の方法",[{r:"スマホ撮影で本人確認　【おすすめ】",on:1},{r:"アプリでマイナンバーカードを読み取り"},{r:"書類アップロードで本人確認"}],1)}<ol><li><b>「スマホ撮影で本人確認」</b>を選ぶ（おすすめ）<br><span class="small muted">スマホで撮影できない場合は「書類アップロードで本人確認」を選びます。開設まで約5営業日で、初期設定のときにマイナンバーの登録が必要です</span></li><li><b>「マイナンバーカード」</b>を確かめ、注意事項にチェックして<b>「次へ進む」</b></li><li>画面の案内に合わせて、<b>マイナンバーカード</b>と<b>ご自身の顔</b>を撮影する</li></ol>${gallery([[4,"書類を選んで、チェックする"]])}`}
     :{t:"本人確認の書類を送る",b:`<p><b>「書類アップロードで本人確認」</b>を選び、${paper?"<b>住民票の写し</b>（発行から6か月以内）":"<b>運転免許証などの本人確認書類</b>"}を撮影するか、画像を選んで送ります。</p>${scr("本人確認書類の提出",[{r:"運転免許証（表面・裏面）",on:!paper},{r:"住民票の写し",on:paper},{r:"パスポート など"},{b:"ファイルを選択・カメラを起動"}],1)}<p class="small muted">${paper?"":"通知カードは、あとのマイナンバー登録で使います。"}運転免許証がある方は「スマホ撮影で本人確認」も選べます。</p>`};
   const input={t:"お客様の情報を入力する",b:`<p><b>本人確認書類と同じ</b>名前と住所を入れます（セイ・メイはカタカナ）。最後に<b>「続けて入力へ進む」</b>を押します。</p>${gallery([[8,"お名前"],[9,"性別・生年月日"],[10,"住所"],[11,"電話番号・メール"],[12,"案内メールを選んで進む"]])}`};
-  const account={t:"口座の種類を選んで、申し込む",b:`<ol><li>納税方法は<b>「楽天証券に任せる」</b>（特定口座・源泉徴収あり）</li><li>NISAも作る方は<b>「口座開設する」</b>。ほかの会社のNISAをそのまま使う方は「開設しない」</li><li>追加サービス（楽天銀行の口座開設など）の質問が出たら、<b>必要な方だけ</b>申し込む。不要な方は「申し込まない」で大丈夫です</li><li>最後に、約款と入力内容を確認して、<b>同意して申し込む</b></li></ol>${gallery([[20,"納税方法とNISA"],[22,"NISAの区分と約款"]])}<p class="small muted">配当の受け取り方を聞かれたら「株式数比例配分方式」を選びます。</p>`};
+  const account={t:"口座の種類を選んで、申し込む",b:`<ol><li>納税方法は<b>「楽天証券に任せる」</b>（特定口座・源泉徴収あり）<span class="rec">おすすめ</span><br><span class="small muted">税金の計算と支払いを楽天証券が代わりにしてくれるので、基本的に確定申告をしなくて済みます</span></li><li>NISAも作る方は<b>「口座開設する」</b>。ほかの会社のNISAをそのまま使う方は「開設しない」</li><li>追加サービス（楽天銀行の口座開設など）の質問が出たら、<b>必要な方だけ</b>申し込む。不要な方は「申し込まない」で大丈夫です</li><li>最後に、約款と入力内容を確認して、<b>同意して申し込む</b></li></ol>${gallery([[20,"納税方法とNISA"],[22,"NISAの区分と約款"]])}<p class="small muted">配当の受け取り方を聞かれたら「株式数比例配分方式」を選びます。</p>`};
   const setup={t:"初期設定をする",b:`<ol><li><b>取引暗証番号</b>（4桁）を決める</li><li><b>アンケート</b>に答える</li><li><b>勤務先</b>を登録する</li><li><b>国籍</b>を登録する</li></ol><p class="small muted">初期設定は、アプリではなくウェブの画面で行います。</p>`};
   const check={t:"取引を始める前に確認する",done:true,b:`<ul><li>ログインできる</li><li>初期設定が終わった</li><li>マイナンバーの登録が終わった</li></ul><p><b>全部できたら、このステージはクリアです。</b></p>`};
   if(card)return [start,identity,input,account,
