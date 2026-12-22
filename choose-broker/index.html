@@ -530,6 +530,15 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzmock .mk span{border:1.5px solid var(--line);border-radius:10px;padding:10px;color:var(--muted)}
 .wzmock .mk span.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800}
 .wzmock figcaption{font-size:11.5px;color:var(--muted)}
+.wzmock .mk p{margin:0;font-size:13px}
+.wzmock .mk .mkbar{list-style:none;margin:0 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:9.5px;line-height:1.3;color:var(--muted)}
+.wzmock .mkbar li{display:flex;flex-direction:column;align-items:center;gap:3px}
+.wzmock .mkbar i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px}
+.wzmock .mkbar li.past i,.wzmock .mkbar li.on i{border-color:var(--teal);background:var(--teal);color:#fff}.wzmock .mkbar li.on{color:var(--teal);font-weight:800}
+.wzmock .mkf{text-align:left}.wzmock .mkf small{font-size:11.5px;font-weight:700}.wzmock .mkf em{display:block;height:34px;border:1.5px solid var(--line);border-radius:8px;background:var(--sunk)}
+.wzmock .mkr{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--muted)}
+.wzmock .mkr i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.wzmock .mkr.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:800}.wzmock .mkr.on i{border-color:var(--teal);background:var(--teal)}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 .prelec{margin-top:14px}.prelec-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px}
 .solo-all{margin:18px 0 0;text-align:center}
@@ -1493,7 +1502,6 @@ function kabuGuide(text,ok){return `<div class="kguide ${ok?"ok":""}"><span clas
 const GIMG={};
 
 const gim=(k,alt,cap)=>`<figure class="wzfig"><img src="${GIMG[k]}" alt="${alt}">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
-const RCAP="楽天証券の公開画面の例（2026年12月時点の資料より）。実際の画面は変わることがあります";
 const MCAP="出典：松山市「スマホ申請方法」2026年1月14日版";
 function wzDev(){if(S.dev)return S.dev;return matchMedia("(hover:hover) and (pointer:fine)").matches?"pc":"sp"}
 function wzKind(){
@@ -1509,6 +1517,12 @@ function wzOpenLinks(kind){
   return `<div class="acts">${sp}${pc}</div>`;
 }
 
+
+function scr(title,items,stage){
+  const bar=stage===undefined?"":`<ol class="mkbar">${["メール確認・登録","本人確認","お客様情報の入力","確認・同意"].map((x,i)=>`<li class="${i===stage?"on":i<stage?"past":""}"><i>${i+1}</i>${x}</li>`).join("")}</ol>`;
+  const row=x=>x.f?`<div class="mkf"><small>${x.f}</small><em></em></div>`:x.r?`<div class="mkr${x.on?" on":""}"><i></i>${x.r}</div>`:x.b?`<span class="on">${x.b}</span>`:`<p>${x.t}</p>`;
+  return `<figure class="wzmock"><div class="mk">${bar}<b>${title}</b>${items.map(row).join("")}</div><figcaption>画面のイメージです（実物とは見た目が違います）</figcaption></figure>`;
+}
 function mock(title,btns,pick){
   return `<figure class="wzmock"><div class="mk"><b>${title}</b>${btns.map((x,i)=>`<span class="${i===pick?"on":""}">${x}</span>`).join("")}</div><figcaption>画面のイメージです（実物とは見た目が違います）</figcaption></figure>`;
 }
@@ -1519,38 +1533,40 @@ function rakutenSteps(route){
   const start={t:"楽天証券の「口座開設」を押す",b:`<p>申し込みは楽天証券のページで行います。開いたら<b>「口座開設」</b>を押し、楽天会員かどうかを選びます。この画面は閉じずに、次の手順を見ながら進めてください。</p>${mock("新規口座開設",["楽天会員の方","楽天会員でない方"],-1)}<div class="acts">${b.open.sp?ext(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):""}${b.open.pc?ext(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):""}</div>${asof}`};
   const method={t:"本人確認の方法を選ぶ",b:card?`<p><b>「スマホ撮影で本人確認」</b>を選びます。あとでマイナンバーを登録する手間がなく、早ければ翌営業日に開設されます。</p>${mock("本人確認の方法",["スマホ撮影で本人確認","アプリでマイナンバーカードを読み取り","書類アップロードで本人確認"],0)}`
     :`<p><b>「書類アップロードで本人確認」</b>を選びます。スマホでもパソコンでもできます。開設まで約5営業日です。</p>${mock("本人確認の方法",["スマホ撮影で本人確認","アプリでマイナンバーカードを読み取り","書類アップロードで本人確認"],2)}<p class="small muted">運転免許証がある方は「スマホ撮影で本人確認」も選べます。その場合は、初期設定のときにマイナンバーを登録します。</p>`};
+  const mail={t:"メールアドレスを登録する",b:`<p>メールアドレスを入力して登録します。届いたメールの案内に従って、次の画面へ進みます。</p>${scr("メールの登録",[{f:"メールアドレス"},{b:"登録する"}],0)}<p class="small muted">メールが届かないときは、迷惑メールのフォルダと、入力したアドレスを確認します。</p>`};
+  const agree={t:"内容を確認して、同意する",b:`<p>入力した内容に間違いがないかを確認し、規約などを読んで同意します。ここまでで申し込みは完了です。</p>${scr("入力内容の確認",[{t:"お名前・ご住所・口座の種類"},{r:"規約などに同意する",on:1},{b:"申し込む"}],3)}`};
   const kind={t:"口座の種類とNISAを選ぶ",b:`<ul><li>口座の種類は<b>「特定口座・源泉徴収あり」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li>
     <li>NISAは、ここで一緒に申し込めます<br><span class="small muted">ほかの会社ですでにNISA口座がある方は、証券口座だけでOKです</span></li>
     <li>配当の受け取り方を聞かれたら<b>「株式数比例配分方式」</b><br><span class="small muted">ほかの証券会社の設定も、この内容に変わります</span></li></ul>`};
   const trade=[
-    {t:"取引暗証番号を決める",b:`<p>注文や出金で使う番号です。誕生日やログインIDなど、推測されやすいものは避けます。</p>${mock("取引暗証番号の登録",["取引暗証番号を入力","登録する"],1)}`},
-    {t:"アンケートに答える",b:`<p>投資の経験や目的などを答えます。回答は必須です。今の状況をそのまま選べば大丈夫です。</p>`},
-    {t:"勤務先を登録する",b:`<p>職業を選び、勤務先・部署・役職を入力します。上場会社との関係を聞かれたら、当てはまるものを選びます。</p>`},
-    {t:"国籍を登録する",b:`<p>国籍と、税金を納めている国を確認します。日本だけの方は、その確認に<b>「はい」</b>を選びます。</p>`}];
+    {t:"取引暗証番号（4桁）を決める",b:`<p>注文や出金で使う<b>4桁</b>の番号です。誕生日やログインIDなど、推測されやすいものは避けます。楽天カードや楽天銀行の暗証番号とは別のものです。</p>${scr("取引暗証番号設定",[{f:"取引暗証番号（4桁）"},{f:"取引暗証番号（再入力）"},{b:"次へ"}])}`},
+    {t:"アンケートに答える",b:`<p>投資の経験や目的などを答えます。回答は必須です。今の状況をそのまま選べば大丈夫です。</p>${scr("投資に関するご質問",[{t:"口座開設の動機・投資経験"},{f:"金融資産"},{f:"投資目的"},{b:"次へ"}])}`},
+    {t:"勤務先を登録する",b:`<p>職業を選び、勤務先・部署・役職を入力します。上場会社との関係を聞かれたら、当てはまるものを選びます。</p>${scr("勤務先登録",[{f:"ご職業"},{f:"会社名"},{f:"部署・役職"},{b:"次へ"}])}`},
+    {t:"国籍を登録する",b:`<p>国籍と、税金を納めている国を確認します。日本だけの方は、その確認に<b>「はい」</b>を選びます。</p>${scr("国籍登録",[{f:"国籍"},{t:"税金を納める国は日本のみですか？"},{r:"はい",on:1},{r:"いいえ"},{b:"次へ"}])}`}];
   const check={t:"取引を始める前に確認する",done:true,b:`<ul><li>ログインできる</li><li>初期設定が終わった</li><li>マイナンバーの登録が終わった（未登録・審査中ではない）</li></ul><p><b>全部できたら、このステージはクリアです。</b></p><p class="small muted">初期設定は、スマホのアプリ（iSPEED・iGrow）ではなく、ウェブの画面で行います。</p>`};
   if(card)return [
     {t:"マイナンバーカードと暗証番号を用意する",b:`<p>有効期限内で、氏名・住所が今のままかを確かめます。</p><p>カードのICチップを読み取るときは、<b>署名用電子証明書の暗証番号</b>（英数字6〜16文字、英字は大文字）を使います。5回続けて間違えると読み取れなくなるので、分からないときは入力を続けないでください。</p>${gim("i1","マイナンバーカードの見本")}`},
-    start,method,
-    {t:"マイナンバーカードを撮影する",b:`<p>画面の案内に合わせて、スマホのカメラでカードを撮影します。ICチップを読み取る場合は、暗証番号を入力して、カードにスマホを当てます。5秒ほど動かさずに待ちます。</p>${gim("i6","本人確認のしかた")}<p class="small muted">読み取りの位置は、スマホの機種で違います。</p>`},
+    start,mail,method,
+    {t:"マイナンバーカードを撮影する",b:`<p>画面の案内に合わせて、スマホのカメラでカードを撮影します。ICチップを読み取る場合は、暗証番号を入力して、カードにスマホを当てます。5秒ほど動かさずに待ちます。</p>${gim("i6","本人確認のしかた")}${scr("認証情報の入力",[{f:"署名用電子証明書暗証番号（英数字6〜16文字）"},{b:"次へ"}],1)}<p class="small muted">読み取りの位置は、スマホの機種で違います。</p>`},
     {t:"顔写真を撮影する",b:`<p>画面の枠に顔を合わせて撮影します。明るい場所で撮るのがおすすめです。</p>`},
-    {t:"お客様情報を入力して、パスワードを決める",b:`<p>氏名・住所などを入力します。ICチップを読み取った場合は、氏名・性別・生年月日・住所が自動で入ります。途中で<b>ログインパスワード</b>を決めるので、忘れないように控えます。</p>`},
-    kind,
+    {t:"お客様情報を入力して、パスワードを決める",b:`<p>氏名・住所などを入力します。ICチップを読み取った場合は、氏名・性別・生年月日・住所が自動で入ります。途中で<b>ログインパスワード</b>を決めるので、忘れないように控えます。</p>${scr("お客様情報の入力",[{f:"お名前（姓・名）"},{f:"ご住所"},{f:"ログインパスワード"}],2)}<p class="small muted">旧姓では申し込めません。</p>`},
+    kind,agree,
     {t:"ログインIDをメールで受け取る",b:`<p>審査が終わると、ログインIDがメールで届きます（早ければ翌営業日）。IDは変更できないので、保管しておきます。</p>${mock("受信メール",["差出人：service@rakuten-sec.co.jp","ログインIDのお知らせ"],-1)}<p class="small muted">届かないときは、迷惑メールのフォルダと、登録したメールアドレスを確認します。</p>`},
     {t:"ログインする",b:`<p>楽天証券のホームページの<b>「ログイン」</b>から、届いたログインIDと、自分で決めたパスワードを入力します。</p>${mock("楽天証券 ログイン",["ログインID","パスワード","ログイン"],2)}`},
     ...trade,check];
   const sp=wzDev()==="sp";
-  return [start,method,
-    {t:"書類をアップロードする",b:`<p>${doc}と、運転免許証などの本人確認書類を、撮影するか画像を選んで送ります。</p>${mock("本人確認書類のアップロード",["ファイルを選択・カメラを起動","次へ"],0)}<p class="small muted">${paper?"住民票は、発行から6か月以内のものを使います。":"通知カードは、氏名・住所が今のままの場合に使えます。"}</p>`},
-    {t:"お客様情報を入力する",b:`<p>氏名・住所などを、書類と同じ内容で入力します。</p>`},
-    kind,
+  return [start,mail,method,
+    {t:"書類を選んでアップロードする",b:`<p>提出する本人確認書類を選び、撮影するか画像を選んで送ります。${paper?"ここでは<b>「住民票の写し」</b>を選びます。":"運転免許証などを選びます。通知カードは、あとのマイナンバー登録で使います。"}</p>${scr("本人確認書類の提出",[{r:"運転免許証（表面・裏面）",on:!paper},{r:"住民票の写し",on:paper},{r:"パスポート など"},{b:"ファイルを選択・カメラを起動"}],1)}<p class="small muted">${paper?"住民票は、発行から6か月以内のものを使います。":"通知カードは、氏名・住所が今のままの場合に使えます。"}</p>`},
+    {t:"お客様情報を入力する",b:`<p>氏名・住所などを、書類と同じ内容で入力します。</p>${scr("お客様情報の入力",[{f:"お名前（姓・名）"},{f:"ご住所"}],2)}<p class="small muted">旧姓では申し込めません。</p>`},
+    kind,agree,
     {t:"ログイン情報を郵便で受け取る",b:`<p>約5営業日で、ログインIDと初期パスワードが<b>簡易書留（転送不要）</b>で届きます。今住んでいる住所で受け取ります。</p>${gim("i26","書類が届く")}`},
     {t:"ログインして、パスワードを変更する",b:`<p>届いたログインIDと初期パスワードで<b>「ログイン」</b>し、自分のパスワードに変更します。</p>${mock("楽天証券 ログイン",["ログインID","初期パスワード","ログイン"],2)}`},
     ...trade,
-    {t:"マイナンバー登録：提出方法を選ぶ",dev:1,b:sp?`<p>「住民票・通知カードを提出したい方」の<b>「次へ進む」</b>を押します。</p>${gim("i12","提出方法の選択（スマホ）",RCAP)}`:`<p>「住民票・通知カードを提出したい方」の<b>「アップロード画面へ」</b>を押します。</p>${gim("i13","提出方法の選択（パソコン）",RCAP)}`},
-    {t:"マイナンバー登録：書類の画像を選ぶ",dev:1,b:`<p>${doc}を撮影するか、画像を選びます。</p>${sp?gim("i14","ファイルを選択・カメラを起動",RCAP):gim("i19","ファイルを選択",RCAP)}<p class="small muted">画像の形式はJPG・PNGなど、1ファイル6MBまでです。画面例はカードの画像ですが、ご自身の書類を送ります。</p>`},
-    {t:"マイナンバー登録：画像を確認して進む",dev:1,b:`<p>文字がはっきり写っているか確認して、次へ進みます。</p>${sp?gim("i15","画像の確認",RCAP)+gim("i16","マイナンバー入力へ",RCAP):gim("i20","画像の確認",RCAP)}`},
-    {t:"マイナンバー登録：12桁の番号を入力する",dev:1,b:`<p>番号を入力して、<b>「登録する」</b>を押します。</p>${sp?gim("i17","マイナンバーの入力",RCAP):gim("i21","マイナンバーの入力",RCAP)}`},
-    {t:"マイナンバー登録：完了を確認する",b:`<p>この表示が出れば、提出は完了です。</p>${gim("i18","アップロード完了",RCAP)}`},
+    {t:"マイナンバー登録：提出方法を選ぶ",dev:1,b:`<p>${sp?"<b>「スマートフォンから提出する」</b>":"<b>「お使いの端末からアップロードして提出する」</b>"}を選びます。</p>${scr("マイナンバー登録",[{r:"スマートフォンから提出する",on:sp},{r:"お使いの端末からアップロードして提出する",on:!sp},{r:"iSPEEDアプリから提出する"}])}`},
+    {t:"マイナンバー登録：書類の画像を選ぶ",dev:1,b:`<p>${doc}を${sp?"撮影するか、画像を選びます":"画面に入れます（ドラッグするか、ファイルを選びます）"}。</p>${scr("マイナンバー確認書類のアップロード",[{b:sp?"ファイルを選択・カメラを起動":"ファイルを選択"}])}<p class="small muted">画像の形式はJPG・PNGなど、1ファイル6MBまでです。</p>`},
+    {t:"マイナンバー登録：画像を確認して進む",b:`<p>文字がはっきり写っているか確認して、次へ進みます。</p>${scr("マイナンバー確認書類のアップロード",[{t:"選んだ画像が表示されます"},{b:"マイナンバー入力へ"}])}`},
+    {t:"マイナンバー登録：12桁の番号を入力する",b:`<p>番号を入力して、<b>「登録する」</b>を押します。</p>${scr("マイナンバーの入力",[{f:"マイナンバー（12桁）"},{b:"登録する"}])}`},
+    {t:"マイナンバー登録：完了を確認する",b:`<p>受け付けの表示が出たら提出は完了です。確認が終わると、1〜2営業日ほどでメールが届きます。</p>${scr("受付完了",[{t:"マイナンバー確認書類のアップロードを受け付けました"}])}`},
     check];
 }
 function wzOpenSteps(){
