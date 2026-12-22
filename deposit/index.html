@@ -545,6 +545,7 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzgal figure{margin:0;flex:0 0 min(80%,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 .wzgal figure:only-child{margin:0 auto}.wzgal figcaption{font-size:13px;font-weight:800;color:var(--teal)}
 .wzgal img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wzfig.wzshot.wide img{width:100%;max-width:560px}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 @media (min-width:900px){
 .app{max-width:1080px;padding-inline:32px}
@@ -794,7 +795,11 @@ function rakutenSteps(route){
   const card=route==="card",paper=route==="none",doc=paper?"マイナンバー入りの住民票":"通知カード",sp=wzDev()==="sp";
   const b=BROKERS.rakuten;
   const gallery=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③④⑤⑥"[i]} ${alt}</figcaption><img src="${GIMG["s"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">${list.length>1?`画像は横にスライドできます（全${list.length}枚）。`:""}2026年12月の実際の申込画面です（個人情報は黒塗り）。</p>`;
-  const start={t:"申込ページを開いて、メールを登録する",b:`<p><b>「口座開設」</b>を押して楽天会員かどうかを選び、メールアドレスを登録します。届いたメールの案内に従って次へ進みます。</p><div class="acts">${b.open.sp?ext(b.open.sp,"スマホで申し込む",sp?"fill":"ghost"):""}${b.open.pc?ext(b.open.pc,"パソコンで申し込む",sp?"ghost":"fill"):""}</div><p class="small muted">この画面は閉じずに、手順を見ながら進めてください。2026年12月22日時点の案内をもとにしています。</p>`};
+  const pic=(n,alt,cap)=>`<figure class="wzfig wzshot wide"><img src="${GIMG["s"+n]}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
+  const start={t:"申込ページを開いて、メールを登録する",b:`<p><b>1. 楽天証券の公式サイトを開いて「口座開設」を押す</b><br><span class="small muted">https://www.rakuten-sec.co.jp/ から開けます</span></p><div class="acts">${ext("https://www.rakuten-sec.co.jp/","楽天証券の公式サイトを開く","fill")}</div>${pic(24,"口座開設ボタンの場所","オレンジの枠の「口座開設」を押します（パソコンの画面の例。スマホではボタンの位置が違います）")}
+    <p><b>2. 楽天会員かどうかで、どちらかを押す</b></p>${pic(25,"楽天会員の方・楽天会員ではない方の選択","オレンジの枠の、当てはまるほうを押します")}
+    <ul><li><b>楽天会員の方</b>：ログインすると、楽天会員に登録しているメールアドレスにメールが届きます</li><li><b>楽天会員ではない方</b>：メールアドレスを入力すると、そのアドレスにメールが届きます</li></ul>
+    <p><b>3. 届いたメールの案内に従って、次へ進む</b></p><p class="small muted">この画面は閉じずに、手順を見ながら進めてください。2026年12月の画面です。</p>`};
   const identity=card?{t:"本人確認をする",b:`<ol><li><b>「スマホ撮影で本人確認」</b>を選ぶ</li><li><b>「マイナンバーカード」</b>を確かめ、注意事項にチェックして<b>「次へ進む」</b></li><li>画面の案内に合わせて、<b>マイナンバーカード</b>と<b>ご自身の顔</b>を撮影する</li></ol>${gallery([[4,"書類を選んで、チェックする"]])}`}
     :{t:"本人確認の書類を送る",b:`<p><b>「書類アップロードで本人確認」</b>を選び、${paper?"<b>住民票の写し</b>（発行から6か月以内）":"<b>運転免許証などの本人確認書類</b>"}を撮影するか、画像を選んで送ります。</p>${scr("本人確認書類の提出",[{r:"運転免許証（表面・裏面）",on:!paper},{r:"住民票の写し",on:paper},{r:"パスポート など"},{b:"ファイルを選択・カメラを起動"}],1)}<p class="small muted">${paper?"":"通知カードは、あとのマイナンバー登録で使います。"}運転免許証がある方は「スマホ撮影で本人確認」も選べます。</p>`};
   const input={t:"お客様の情報を入力する",b:`<p><b>本人確認書類と同じ</b>名前と住所を入れます（セイ・メイはカタカナ）。最後に<b>「続けて入力へ進む」</b>を押します。</p>${gallery([[8,"お名前"],[9,"性別・生年月日"],[10,"住所"],[11,"電話番号・メール"],[12,"案内メールを選んで進む"]])}`};
