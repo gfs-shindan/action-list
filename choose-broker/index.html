@@ -515,6 +515,16 @@ body.wide-ch a.next.solo-next .t{font-size:22px}
 details.later>summary{cursor:pointer;font-weight:800;color:var(--teal);padding:12px 0}
 details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:6px}
 @media (min-width:900px){.mnbox .mnopts{grid-template-columns:1fr 1fr}.mnbox{padding:22px 24px}}
+.wz{background:var(--surface);border:2px solid var(--teal);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;scroll-margin:70px 0 16px}
+.wz h3{font-size:18px}.wz p{margin:0}
+.wzhead{display:flex;align-items:center;gap:10px}.wzcount{font-size:12.5px;font-weight:800;color:var(--teal);white-space:nowrap}
+.wzbar{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}.wzbar i{display:block;height:100%;background:var(--teal)}
+.wzbody{display:flex;flex-direction:column;gap:10px;font-size:15px}.wzbody ul,.wzbody ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.wzfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.wzfig img{max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.wzfig figcaption{font-size:11.5px;color:var(--muted);text-align:center}
+.wzdev{display:flex;gap:6px}.wzdev button{flex:1;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}
+.wzdev button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.wznav{display:flex;gap:10px;justify-content:space-between}.wznav .btn{min-height:46px}.wznav .wznext{flex:1}.wznav .btn:disabled{opacity:.35;cursor:default}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 .prelec{margin-top:14px}.prelec-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:10px}
 .solo-all{margin:18px 0 0;text-align:center}
@@ -1475,6 +1485,99 @@ function switchBroker(){
 }
 function kabuGuide(text,ok){return `<div class="kguide ${ok?"ok":""}"><span class="duo">${kabuImg("tech","hop")}${kabuImg("fund","hop")}</span><p class="say">${text}</p></div>`}
 
+const GIMG={};
+
+const gim=(k,alt,cap)=>`<figure class="wzfig"><img src="${GIMG[k]}" alt="${alt}">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`;
+const RCAP="楽天証券の公開画面の例（2026年12月時点の資料より）。実際の画面は変わることがあります";
+const MCAP="出典：松山市「スマホ申請方法」2026年1月14日版";
+function wzDev(){if(S.dev)return S.dev;return matchMedia("(hover:hover) and (pointer:fine)").matches?"pc":"sp"}
+function wzKind(){
+  if(!S.broker)return "";
+  if(S.broker!=="other")return S.broker;
+  const n=S.brokerName||"";
+  return /松井/.test(n)?"matsui":/eスマート|三菱|auカブコム|カブコム/i.test(n)?"mufg":"etc";
+}
+function wzOpenLinks(kind){
+  const b=BROKERS[kind];
+  if(!b){const k=knownOther();return k&&k.url?`<div class="acts">${ext(k.url,`${esc(bname())}の公式サイトを開く`,"fill")}</div>`:`<p class="small muted">お使いの会社の申込ページを開いてください。</p>`}
+  const sp=b.open.sp?ext(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):"",pc=b.open.pc?ext(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):"";
+  return `<div class="acts">${sp}${pc}</div>`;
+}
+function wzOpenSteps(){
+  const k=wzKind(),route=S.mn,paper=route==="none";
+  const open={t:"申込ページを開く",b:`<p>ここだけは、証券会社の申込ページで操作します。開いたら、この画面に戻って次の手順を確認してください。</p>${wzOpenLinks(k)}`};
+  const input={t:"申込内容を入力する（迷いやすいところ）",b:`<ul>
+    <li>口座の種類は<b>「特定口座・源泉徴収あり」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li>
+    <li>配当の受け取り方は<b>「株式数比例配分方式」</b><br><span class="small muted">NISAの配当を税金なしで受け取るには、この方式が必要です</span></li>
+    <li>勤務先が上場会社かを聞かれたら、そのまま選ぶ</li>
+    <li>NISAは1人1つ。一緒に申し込めるなら同時に。ほかでNISA口座がある方は、証券口座だけでOK</li></ul>`};
+  const notice={t:"開設のお知らせを受け取る",b:`<p>ログインIDやパスワードが、メールや郵送で届きます。なくさないように保管します。</p>${gim("i29","口座開設のお知らせ")}`};
+  const setup={t:"初期設定をする",b:`<p>届いたIDでログインして、パスワードや取引暗証番号などを設定します。</p>${gim("i31","初期設定")}`};
+  const check={t:"取引を始める前に確認する",b:`<ul><li>口座開設のお知らせを受け取った</li><li>マイナンバーの提出・登録が完了した（審査中や未登録ではない）</li><li>必要な初期設定が終わった</li><li>ログインできて、取引の制限がない</li></ul>${gim("i32","取引の確認")}<p><b>全部できたら、このステージはクリアです。</b></p>`,done:true};
+  const docs=route==="notice"?"通知カードと、運転免許証などの本人確認書類":"マイナンバー入りの住民票と、運転免許証などの本人確認書類";
+  if(route==="card")return [
+    {t:"マイナンバーカードを手元に用意する",b:`<p>有効期限内で、氏名・住所が今のままかを確かめます。</p>${gim("i1","マイナンバーカードの見本")}`},
+    open,input,
+    {t:"スマホで本人確認をする",b:`<p>ICチップの読み取り、または書類の撮影をします。暗証番号の入力を求められたら、入力します。</p>${gim("i6","本人確認のしかた")}<p class="small muted">スマホで手続きできないときは、各社の別の本人確認の方法を使います。</p>`},
+    notice,setup,check];
+  if(k==="rakuten")return [open,input,
+    {t:"ログインIDを受け取る",b:`<p><b>口座を開設しただけでは、まだ取引できません。</b>このあとマイナンバーの登録が必要です。IDはメールか郵送で届きます。</p>${gim("i29","ログインIDのお知らせ")}`},
+    {t:"ログインして、提出方法を選ぶ",dev:1,b:wzDev()==="sp"?`<p>「住民票・通知カードを提出したい方」の<b>「次へ進む」</b>を押します。</p>${gim("i12","提出方法の選択（スマホ）",RCAP)}`:`<p>「住民票・通知カードを提出したい方」の<b>「アップロード画面へ」</b>を押します。</p>${gim("i13","提出方法の選択（パソコン）",RCAP)}`},
+    {t:"書類の画像を選ぶ",dev:1,b:`<p>${paper?"住民票":"通知カード"}を撮影するか、画像を選びます。</p>${wzDev()==="sp"?gim("i14","ファイルを選択・カメラを起動",RCAP):gim("i19","ファイルを選択",RCAP)}<p class="small muted">画面例はカードの画像ですが、ご自身の書類を提出します。</p>`},
+    {t:"画像を確認して進む",dev:1,b:`<p>画像がはっきり写っているか確認して、<b>「マイナンバー入力へ」</b>を押します。</p>${wzDev()==="sp"?gim("i15","画像の確認",RCAP)+gim("i16","マイナンバー入力へ",RCAP):gim("i20","画像の確認",RCAP)}`},
+    {t:"12桁の番号を登録する",dev:1,b:`<p>マイナンバー（12桁）を入力して、<b>「登録する」</b>を押します。</p>${wzDev()==="sp"?gim("i17","マイナンバーの入力",RCAP):gim("i21","マイナンバーの入力",RCAP)}`},
+    {t:"アップロード完了を確認する",b:`<p>この表示が出れば、提出は完了です。審査と登録の完了を確認してから、取引の準備に進みます。</p>${gim("i18","アップロード完了",RCAP)}`},
+    setup,check];
+  if(k==="sbi")return [open,input,
+    {t:"口座開設状況の画面にログインする",b:`<p>申し込みのあと、口座開設状況の画面へログインします。</p>${gim("i5","SBI証券の通知の例","SBI証券の通知の例")}`},
+    {t:"書類の画像を提出する",b:`<p><b>「通知カードまたはマイナンバー記載の住民票」</b>を選んで、保存した画像を提出します。画像は2種類（${docs}）です。</p>${route==="notice"?gim("i2","通知カードの見本"):""}${gim("i7","運転免許証の見本")}`},
+    {t:"開設の通知の受け取り方を選ぶ",b:`<p>開設完了の通知は、<b>「郵送で受け取る」</b>を選びます。</p>`},
+    notice,setup,check];
+  if(k==="monex"&&paper)return [
+    {t:"口座開設キットを取り寄せる",b:`<p>マネックス証券の郵送の申し込みで、口座開設の書類一式を取り寄せます。</p>${wzOpenLinks(k)}${gim("i26","書類が届く")}`},
+    input,
+    {t:"4つの書類をそろえる",b:`<ol><li>証券総合取引口座 開設申込書（氏名などを確認して署名）</li><li>本人確認書類（現住所が書かれた書類のコピー）</li><li>個人番号提供書（同封の用紙の指示に従う）</li><li>住民票の写し（マイナンバー記載あり）</li></ol>`},
+    {t:"返信用封筒で返送する",b:`<p>4点を返信用封筒に入れて、ポストに出します。</p>${gim("i27","書類を郵送する")}`},
+    {t:"簡易書留で通知を受け取る",b:`<p>開設の通知が簡易書留で届きます。届いたら、ログインして必要な設定をします。</p>`},
+    setup,check];
+  if(k==="matsui")return [open,input,
+    {t:"確認書類をアップロードする",b:`<p>マイナンバー確認書類（${paper?"番号ありの住民票の写し":"通知カード"}）と、本人確認書類を撮影して、アップロードします。</p>`},
+    {t:"簡易書留の通知を受け取る",b:`<p>オンラインで申し込んでも、開設の通知は<b>郵送（簡易書留・転送不要）</b>で届きます。住んでいる住所で受け取ります。</p>${gim("i29","開設のお知らせ")}`},
+    setup,check];
+  if(k==="mufg"&&paper)return [
+    {t:"「郵送で口座開設」を選ぶ",b:`<p>住民票を使う場合は、口座開設の方法で<b>「郵送で口座開設」</b>を選びます。</p>${wzOpenLinks(k)}`},
+    input,
+    {t:"申込資料を受け取る",b:`<p>申込書が郵送で届きます。</p>${gim("i26","書類が届く")}`},
+    {t:"書類を返送する",b:`<p>申込書・住民票・指定の本人確認書類を、案内に従って返送します。</p>${gim("i27","書類を郵送する")}`},
+    notice,setup,check];
+  return [open,input,
+    {t:"本人確認とマイナンバーの提出をする",b:`<p>${docs}を、会社の画面の案内に従って提出します（撮影・画像の提出・郵送など、方法は会社と申込方法によって違います）。</p>`},
+    notice,setup,check];
+}
+function wzCardSteps(){
+  return [
+    {t:"申請書を確認する",b:`<ul><li><b>申請書ID（23桁）がある</b>：そのままオンラインで申請できます</li><li><b>申請書IDはないが、個人番号は分かる</b>：手書き用の申請書を郵送します</li><li><b>どちらも分からない</b>：市区町村の窓口で「QRコード付きの申請書をお願いします」と伝えます</li></ul>${gim("i44","申請書の見本（申請書IDとQRコードの場所）")}<p class="small muted">通知カードは再発行できません。なくした場合は、市区町村（自宅外なら警察）に届けます。</p>`},
+    {t:"公式の申請サイトを開く",b:`<p>申請は国の公式サイトで行います。利用規約を読み、チェックを入れて「確認」を押します。</p><div class="acts">${ext("https://www.kojinbango-card.go.jp/","マイナンバーカードの公式サイト","ghost")}</div>`},
+    {t:"申請書ID・氏名・メールを入力する",b:`<p>申請書ID（半角数字23桁。12桁のマイナンバーとは違います）を、確認用と合わせて2回入力します。</p>${gim("i35","氏名・メールの入力欄",MCAP)}`},
+    {t:"画像認証をして、メールを登録する",b:`<p>画面に表示された文字を入力して登録します。届いたメールの専用URLを開きます。</p>${gim("i36","画像認証とメール登録",MCAP)}`},
+    {t:"認証番号・申請コースを選ぶ",b:`<p>認証番号を求められた場合は、メールの番号を入力します。初めて作る方は<b>「新規申請」</b>を選びます。</p>${gim("i37","認証番号と申請コース",MCAP)}`},
+    {t:"生年月日を入力して、顔写真を登録する",b:`<p>顔写真は、6か月以内に撮影した、正面・無帽・無背景のものです。</p>${gim("i38","生年月日と顔写真の登録",MCAP)}`},
+    {t:"内容を確認して申請する",b:`<p>写真と申請内容を確認して登録します。完了画面と受付のメールを確認します。<b>申請しただけでは、カードはまだ受け取れません。</b></p>${gim("i39","確認と申請完了",MCAP)}`},
+    {t:"通知が届いたら受け取る",b:`<p>交付通知書が届くまで、およそ1か月です（自治体や状況で違います）。通知書に書かれた場所へ、本人が本人確認書類を持って行き、暗証番号を設定して受け取ります。</p><p class="small muted">暗証番号は、署名用が英数字6〜16文字、そのほかは数字4桁です。</p><p class="small muted">カードがなくても、住民票を使えば口座開設は進められます。</p>`,done:true}];
+}
+function wizard(id,steps){
+  const n=steps.length,i=Math.min(Math.max((S.wz||{})[id]||0,0),n-1),st=steps[i];
+  const dev=st.dev?`<div class="wzdev" role="group" aria-label="使う端末"><button data-dev="sp" aria-pressed="${wzDev()==="sp"}">スマホで操作</button><button data-dev="pc" aria-pressed="${wzDev()==="pc"}">パソコンで操作</button></div>`:"";
+  return `<div class="wz" id="wz-${id}"><div class="wzhead"><span class="wzcount">手順 ${i+1} / ${n}</span><div class="wzbar"><i style="width:${Math.round((i+1)/n*100)}%"></i></div></div>
+    <h3>${st.t}</h3>${dev}<div class="wzbody">${st.b}</div>
+    <div class="wznav"><button class="btn ghost" data-wz="${i-1}" data-wzid="${id}" ${i?"":"disabled"}>← 戻る</button>${i<n-1?`<button class="btn fill wznext" data-wz="${i+1}" data-wzid="${id}">次へ →</button>`:`<button class="btn ghost" data-wz="0" data-wzid="${id}">最初から見る</button>`}</div></div>`;
+}
+function openGuide(){
+  if(!S.mn||S.mn==="no")return `<div class="help">上の「まず、マイナンバーの準備」に答えると、あなたに合った手順が出ます。</div>`;
+  const opts=[...Object.entries(BROKERS).map(([k,b])=>[k,b.name]),["other","その他の証券会社"]];
+  if(!S.broker)return `<div class="block"><h3>どの証券会社で開設しますか？</h3><div class="swb-opts">${opts.map(([k,n])=>`<button data-broker="${k}" data-sw="1">${n}</button>`).join("")}</div></div>`;
+  return `<div class="block"><h3>${esc(bname())}の開設手順</h3>${wizard("open-"+wzKind()+"-"+S.mn,wzOpenSteps())}</div>`;
+}
 function mnReady(){return S.mn==="card"||((S.mn==="notice"||S.mn==="none")&&!!S.mnOk)}
 function mnBox(){
   const m=S.mn||"";
@@ -1499,7 +1602,7 @@ function mnBox(){
     body=list+ng+(S.mnOk?`<div class="mnok">準備OKです。下の「開設手順」から申し込みましょう</div><button class="linkbtn" data-mnok="">まだそろっていない</button>`
       :`<button class="btn fill mndone" data-mnok="1">書類がそろった</button>`);
   }
-  const card=m&&m!=="card"?`<p class="small muted">マイナンバーカードを作りたい方は、別に申請できます（作らなくても口座は開設できます）。</p><div class="acts">${ext("https://www.kojinbango-card.go.jp/","マイナンバーカードの公式サイト","ghost")}</div>`:"";
+  const card=m&&m!=="card"?`<p class="small muted">マイナンバーカードを作りたい方は、別に申請できます（作らなくても口座は開設できます）。</p><details class="later" id="cardSteps" ${S.cardOpen?"open":""}><summary>申請の手順を1つずつ見る</summary><div class="later-in">${wizard("card",wzCardSteps())}</div></details>`:"";
   return `<div class="mnbox" id="mnbox"><h3>まず、マイナンバーの準備</h3>${body}${card}${redo}
     <p class="small muted">マイナンバーや本人確認書類の画像は、LINEに送らないでください。</p></div>`;
 }
@@ -1522,18 +1625,14 @@ function b2(){
   ],"そろいました。下の手順で申し込みましょう","あと{n}つ。そろえてから申し込むとスムーズです")}
   <p class="small muted" style="margin:-6px 0 0">※必要なものは、証券会社や申し込み方法によって変わることがあります。各社の手順で確認してください。</p>
   ${ready?"":`<details class="later" id="laterSteps" ${S.laterOpen?"open":""}><summary>先に開設手順を見る（準備ができてから申し込みます）</summary><div class="later-in">`}
-  <div class="block"><h3>${S.broker?"あなたの証券会社の開設手順":"証券会社ごとの開設手順"}</h3>
+  ${openGuide()}
+  <details class="later"><summary>公式の手順ページ・動画を見る（必要な方のみ）</summary><div class="later-in"><div class="block">
    <div class="brokers">${otherCard("口座開設")}${brokerOrder().map(k=>{const b=BROKERS[k];return `
     <div class="bcard ${S.broker===k?"main mine"+(swFlash?" flash":""):(S.broker?"sub":b.tier)}">
      <div class="bh"><h3>${b.name}</h3>${mineTag(k)}${S.broker&&S.broker!==k?`<button class="swbtn" data-broker="${k}" data-sw="1">この会社に変更</button>`:""}</div>
      <div class="acts">${b.open.sp?ext(b.open.sp,"スマホの場合",S.broker===k?"fill":""):""}${b.open.pc?ext(b.open.pc,"PCの場合","ghost"):""}${b.open.vid?ext(b.open.vid,"動画","ghost vid"):""}</div>
     </div>`}).join("")}</div>
-   <p class="pr">※ 一部プロモーションを含む場合があります。発生した収益はGFSのサービス向上に還元します。</p></div>
-  ${points([
-    `口座の種類で迷ったら <span class="key">「特定口座・源泉徴収あり」</span> を選べばOK<br><span class="small muted">税金の計算と支払いを証券会社が代わりにしてくれるので、基本的に確定申告をしなくて済みます</span>`,
-    `配当の受け取り方は <span class="key">「株式数比例配分方式」</span> を選ぶ<br><span class="small muted">NISAで買った株の配当を税金なしで受け取るには、この方式にしておく必要があります。ほかの方式だと、NISAでも配当に税金がかかってしまいます。配当は証券口座に自動で入金されます</span>`,
-    `勤務先が上場会社かどうかを聞かれたら、そのまま選べばOK`,
-    `NISA口座は1人1つ。申込画面で一緒に申し込めるなら、そのまま同時に申し込んでOK<br><span class="small muted">ほかの金融機関ですでにNISA口座を持っている方は、まず証券口座の開設だけで大丈夫です。NISAの移し替えは、あとからでもできます</span>`],"申込画面で迷いやすいところ")}
+   <p class="pr">※ 一部プロモーションを含む場合があります。発生した収益はGFSのサービス向上に還元します。</p></div></div></details>
   ${ready?"":"</div></details>"}
   <div class="kguide ok">${kabuImg("tech","hop")}<p class="say">申し込みが終わったら、このステージはクリアでOKです！<br><span style="font-weight:500">審査があるので、使えるようになるまで数日かかることがあります。メールなどで届く案内を待ちましょう</span></p></div>
   ${helpBox("ヘルプ")}`;
@@ -2050,6 +2149,10 @@ document.addEventListener("click",e=>{
   if(a){const t=TASKS.find(x=>x.id===current);const v=a.dataset.ans;S.ans[t.id]=S.ans[t.id]===v?"":v;if(S.ans[t.id]==="yes")justCleared=t.id;save();render(true);
     if(S.ans[t.id]==="yes")toast(`「${t.title}」を完了にしました`);
     if(S.ans[t.id]==="no")setTimeout(()=>{const h=$(".howto");h&&h.scrollIntoView({behavior:"smooth",block:"start"})},50);return}
+  const wzb=e.target.closest("[data-wz]");
+  if(wzb){S.wz=Object.assign({},S.wz,{[wzb.dataset.wzid]:+wzb.dataset.wz});save();const id="wz-"+wzb.dataset.wzid;render(true);const w=document.getElementById(id);w&&w.scrollIntoView({block:"nearest"});return}
+  const dv=e.target.closest("[data-dev]");
+  if(dv){S.dev=dv.dataset.dev;save();render(true);return}
   const mn=e.target.closest("[data-mn]");
   if(mn){S.mn=mn.dataset.mn;S.mnOk=false;save();render(true);return}
   const mo=e.target.closest("[data-mnok]");
@@ -2102,7 +2205,7 @@ document.addEventListener("change",e=>{
   const sc=e.target.closest("[data-sc]");
   if(sc){const id=sc.dataset.sc;S.checks[id]=[...sc.querySelectorAll("input:checked")].map(x=>+x.dataset.i);save();render(true)}
 });
-document.addEventListener("toggle",e=>{if(e.target.id==="laterSteps"){S.laterOpen=e.target.open;save()}if(e.target.id==="fundGuide"){S.fundOpen=e.target.open;save()}const df=e.target.dataset&&e.target.dataset.depfold;if(df){S.depOpen=Object.assign({},S.depOpen,{[df]:e.target.open});save()}},true);
+document.addEventListener("toggle",e=>{if(e.target.id==="laterSteps"){S.laterOpen=e.target.open;save()}if(e.target.id==="cardSteps"){S.cardOpen=e.target.open;save()}if(e.target.id==="fundGuide"){S.fundOpen=e.target.open;save()}const df=e.target.dataset&&e.target.dataset.depfold;if(df){S.depOpen=Object.assign({},S.depOpen,{[df]:e.target.open});save()}},true);
 document.addEventListener("input",e=>{if(e.target.id==="otherName"){S.brokerName=e.target.value.trim();save();clearTimeout(otherT);otherT=setTimeout(()=>{const h=$("#otherHint");if(h)h.innerHTML=otherHint()},250);return}if(e.target.dataset&&e.target.dataset.memo){S.memos[e.target.dataset.memo]=e.target.value;save();const st=$("#memoSt");if(st)st.textContent="保存しました（この端末のブラウザに保存されます）";return}if(e.target.id==="otherName"){S.brokerName=e.target.value.trim();save();return}if(e.target.id==="t9-note"){S.notes.t9=e.target.value;save()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&sheetId){sheetId="";render(true)}});
 window.addEventListener("scroll",()=>$("#bar").classList.toggle("scrolled",scrollY>4),{passive:true});
