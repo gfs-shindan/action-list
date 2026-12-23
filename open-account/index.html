@@ -1374,6 +1374,9 @@ const B=()=>BROKERS[S.broker];
 const isOther=()=>S.broker==="other";
 const bname=()=>B()?B().name:isOther()?(S.brokerName||"お使いの証券会社"):"〇〇証券";
 function ext(href,label,cls){return `<a class="btn ${cls||""}" href="${href}" target="_blank" rel="noopener" title="外のページを開きます">${label}<span class="ext">↗</span></a>`}
+
+function extTab(href,label,cls){return ext(href,label,cls).replace("<a ","<a data-tab ")}
+const TAB_NOTE='<p class="small muted">サイトは<b>別のタブ</b>で開きます。手順を見るときは、タブを切り替えてこの画面に戻ります。LINEなどのアプリの中で開いている場合は、このページをSafariかChromeで開いてください。</p>';
 function points(items,title){return `<div class="points"><h3>💡 ${title||"ポイント"}</h3><ul>${items.map(i=>`<li><span>${i}</span></li>`).join("")}</ul></div>`}
 function helpBox(word){return `<div class="help">分からないときは <code>${esc(bname())} ${word}</code> で検索するのが一番早いです。それでも解決しなければLINEで専任コンサルタントに相談してください。</div>`}
 function brokerOrder(){const ks=Object.keys(BROKERS);return BROKERS[S.broker]?[S.broker,...ks.filter(k=>k!==S.broker)]:ks}
@@ -1520,9 +1523,9 @@ function wzKind(){
 }
 function wzOpenLinks(kind){
   const b=BROKERS[kind];
-  if(!b){const k=knownOther();return k&&k.url?`<div class="acts">${ext(k.url,`${esc(bname())}の公式サイトを開く`,"fill")}</div>`:`<p class="small muted">お使いの会社の申込ページを開いてください。</p>`}
-  const sp=b.open.sp?ext(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):"",pc=b.open.pc?ext(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):"";
-  return `<div class="acts">${sp}${pc}</div>`;
+  if(!b){const k=knownOther();return k&&k.url?`<div class="acts">${extTab(k.url,`${esc(bname())}の公式サイトを開く`,"fill")}</div>${TAB_NOTE}`:`<p class="small muted">お使いの会社の申込ページを開いてください。</p>`}
+  const sp=b.open.sp?extTab(b.open.sp,"スマホで申し込む",wzDev()==="sp"?"fill":"ghost"):"",pc=b.open.pc?extTab(b.open.pc,"パソコンで申し込む",wzDev()==="pc"?"fill":"ghost"):"";
+  return `<div class="acts">${sp}${pc}</div>${TAB_NOTE}`;
 }
 
 
@@ -1536,7 +1539,7 @@ function rakutenSteps(route){
   const b=BROKERS.rakuten;
   const gallery=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③④⑤⑥"[i]} ${alt}</figcaption><img src="${GIMG["s"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">${list.length>1?`画像は横にスライドできます（全${list.length}枚）。`:""}2026年12月の実際の申込画面です（個人情報は黒塗り）。</p>`;
   const pic=(n,alt,cap)=>`<figure class="wzfig wzshot wide"><img src="${GIMG["s"+n]}" alt="${alt}"><figcaption>${cap}</figcaption></figure>`;
-  const start={t:"申込ページを開いて、メールを登録する",b:`<p><b>1. 楽天証券の公式サイトを開いて「口座開設」を押す</b><br><span class="small muted">https://www.rakuten-sec.co.jp/ から開けます</span></p><div class="acts">${ext("https://www.rakuten-sec.co.jp/","楽天証券の公式サイトを開く","fill")}</div>${pic(24,"口座開設ボタンの場所","オレンジの枠の「口座開設」を押します（パソコンの画面の例。スマホではボタンの位置が違います）")}
+  const start={t:"申込ページを開いて、メールを登録する",b:`<p><b>1. 楽天証券の公式サイトを開いて「口座開設」を押す</b><br><span class="small muted">https://www.rakuten-sec.co.jp/ から開けます</span></p><div class="acts">${extTab("https://www.rakuten-sec.co.jp/","楽天証券の公式サイトを開く","fill")}</div>${TAB_NOTE}${pic(24,"口座開設ボタンの場所","オレンジの枠の「口座開設」を押します（パソコンの画面の例。スマホではボタンの位置が違います）")}
     <p><b>2. 楽天会員かどうかで、どちらかを押す</b></p>${pic(25,"楽天会員の方・楽天会員ではない方の選択","オレンジの枠の、当てはまるほうを押します")}
     <ul><li><b>楽天会員の方</b>：ログインすると、楽天会員に登録しているメールアドレスにメールが届きます</li><li><b>楽天会員ではない方</b>：メールアドレスを入力すると、そのアドレスにメールが届きます</li></ul>
     <p><b>3. 届いたメールのURLを押して、本人確認へ進む</b><br><span class="small muted">差出人は service@rakuten-sec.co.jp です。iPhoneはSafari、AndroidはChromeで開きます</span></p>${pic(26,"楽天証券から届くメール","オレンジの枠のURLを押します（URLは人によって違うため、黒塗りにしています）")}<p class="small muted">URLは7日で使えなくなります。過ぎた場合は、最初から申し込み直します。</p><p class="small muted">この画面は閉じずに、手順を見ながら進めてください。2026年12月の画面です。</p>`};
@@ -1601,7 +1604,7 @@ function wzOpenSteps(){
 }
 function wzCardSteps(){
   return [
-    {t:"公式の申請サイトを開く",b:`<p>申請は国の公式サイトで行います。利用規約を読み、チェックを入れて「確認」を押します。</p><div class="acts">${ext("https://net.kojinbango-card.go.jp/SS_SERVICE_OUT/FA01S001Action.do","公式の申請サイトを開く","fill")}</div><p class="small muted">申請には<b>申請書ID（23桁）</b>が必要です。分からない場合は、市区町村の窓口で「QRコード付きの申請書をお願いします」と伝えます。</p>`},
+    {t:"公式の申請サイトを開く",b:`<p>申請は国の公式サイトで行います。利用規約を読み、チェックを入れて「確認」を押します。</p><div class="acts">${extTab("https://net.kojinbango-card.go.jp/SS_SERVICE_OUT/FA01S001Action.do","公式の申請サイトを開く","fill")}</div>${TAB_NOTE}<p class="small muted">申請には<b>申請書ID（23桁）</b>が必要です。分からない場合は、市区町村の窓口で「QRコード付きの申請書をお願いします」と伝えます。</p>`},
     {t:"申請書ID・氏名・メールを入力する",b:`<p>申請書ID（半角数字23桁。12桁のマイナンバーとは違います）を、確認用と合わせて2回入力します。</p>${gim("i35","氏名・メールの入力欄",MCAP)}`},
     {t:"画像認証をして、メールを登録する",b:`<p>画面に表示された文字を入力して登録します。届いたメールの専用URLを開きます。</p>${gim("i36","画像認証とメール登録",MCAP)}`},
     {t:"認証番号・申請コースを選ぶ",b:`<p>認証番号を求められた場合は、メールの番号を入力します。初めて作る方は<b>「新規申請」</b>を選びます。</p>${gim("i37","認証番号と申請コース",MCAP)}`},
@@ -2287,6 +2290,11 @@ document.addEventListener("click",e=>{
   if(IN_FRAME||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const a=(e.composedPath?e.composedPath():[e.target]).find(n=>n&&n.tagName==="A"&&n.href);
   if(!a||!/^https?:/.test(a.href)||a.host===location.host)return;
+  if(a.hasAttribute("data-tab")){
+    a.target="_blank";a.rel="noopener";
+    if(/ Line\//i.test(navigator.userAgent)){const u=new URL(a.href);u.searchParams.set("openExternalBrowser","1");a.href=u.href}
+    return;
+  }
   if(matchMedia("(hover:hover) and (pointer:fine)").matches){
     a.target="_blank";a.rel="noopener";toast("新しいタブで開きます。見終わったら、このタブに戻ってください");clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").classList.remove("show"),6000);return;
   }
