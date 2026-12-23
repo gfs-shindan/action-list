@@ -1718,6 +1718,11 @@ function b2(){
 function b3(){
   const prep=(S.checks.t3prep||[]).length;
   return `${kabuGuide(prep>=3?"準備OK！下の手順のとおりに入金してみましょう":prep?`いい調子です。入金の準備は、あと${3-prep}つです`:"口座が使えるようになったら、まずは下の3つを準備してみましょう",prep>=3)}
+  <div class="help why"><b>なぜ、証券口座に入金するの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>株は、証券口座に入れたお金で買います。銀行にお金があるだけでは、注文できません</li>
+    <li>入金しただけでは、お金は減りません。注文するまで、現金のまま置いておけます</li>
+    <li>先に入金しておくと、買いたいと思ったときに、すぐ注文できます</li></ul></div>
   ${selfcheck("t3prep","入金の前に：口座が使えるようになったら",[
     `<b>証券会社のアプリを入れる</b>（またはホームページを開く）<br><span class="small muted">ホームページからログインしてもOKです。入金や注文は、アプリからするとかんたんです</span>`,
     `<b>ログインする</b>（ログインID＋ログインパスワード）`,
@@ -1810,6 +1815,12 @@ function b4(){
   const done=(S.checks.t4||[]).length,left=st.length-done;
   const wz=S.broker==="rakuten"||S.broker==="sbi";
   return `${wz?kabuGuide("設定は一度きり、5〜10分で終わります。「次へ」を押しながら進めてみましょう",false):kabuGuide(left<=0?"設定おつかれさまでした！あとは毎月、自動で積み立てられます":done?`いい調子です。あと${left}ステップです`:"設定は一度きり、5〜10分で終わります。番号をタップしながら1つずつ進めてみましょう",left<=0)}
+  <div class="help why"><b>なぜ、インデックス投資（積立）をするの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>インデックス投資は、日経平均株価などの指数に近い値動きを目指す投資信託を持つ方法です</li>
+    <li>一度設定すると自動で買うので、買うタイミングに迷わずにすみます</li>
+    <li>多くの会社にまとめて投資する形になり、1社だけを持つより値動きの偏りを抑えやすくなります</li>
+    <li>値下がりして、入れた金額を下回ることもあります。無理のない金額で続けましょう</li></ul></div>
   ${wz?`<div class="block"><h3>${esc(bname())}の積立設定の手順</h3>${wizard("tsu-"+S.broker,tsuSteps(S.broker))}</div>`:`<div class="block"><p class="lead">設定は一度きり。5〜10分で終わります。${S.broker?`<b>${esc(bname())}</b>向けの手順です。`:""}</p>
    <ol class="steps" id="steps">${st.map(([t,d],i)=>`<li class="${(S.checks.t4||[]).includes(i)?"on":""}" data-step="${i}"><div class="st"><b>${t}</b>${d?`<p>${d}</p>`:""}</div></li>`).join("")}</ol>
    <p class="small muted" style="margin:0">番号をタップすると、終わった手順に印が付きます。</p></div>`}
@@ -1903,6 +1914,12 @@ const WORRIES=[
 ];
 function b5(){
   return `${kabuGuide("まずは動画を1本見て、1株か100円から買ってみましょう。手が止まったら、下の「どこで止まっていますか？」から選んでください",false)}
+  <div class="help why"><b>なぜ、少額で株を買ってみるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>講義で学んだことは、実際に注文してみると理解しやすくなります</li>
+    <li>少額なら、値下がりしても影響を小さくできます</li>
+    <li>注文の操作に慣れておくと、次に買うときに迷いにくくなります</li>
+    <li>自分で持つと、会社のニュースや値動きが身近になります</li></ul></div>
   <div class="block"><h3>まずは1本、動画を見て買ってみる</h3>
    <a class="vcard" href="${LINKS.firstBuy}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">これ1本でOK</span><b>少額投資のはじめかた</b><small>1株／金額指定の2種類、銘柄選びの考え方、購入の実演（楽天カブピタ）までカバー。</small></span></a>
    ${!S.broker||S.broker==="rakuten"?`<div class="vcard alt vcard-2"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け・ライブ講義アーカイブ</span><b>楽天証券で株を買う操作を一緒にやってみよう</b><small>「かぶミニ」「かぶピタッ」で少額から買う流れを一緒に進めます。</small></span>
@@ -1941,6 +1958,11 @@ function sellGuide(){
 function b6(){
   const who=S.style==="fund"?"fund":"tech";
   return `${kabuGuide("売るのも、買うのと同じくらい大事な経験です。少額なら、損が出ても勉強代は小さく済みます",false)}
+  <div class="help why"><b>なぜ、一度売ってみるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>利益や損失は、売ったときに確定します</li>
+    <li>売る操作を一度しておくと、売りたいときに慌てずにすみます</li>
+    <li>「買う→持つ→売る」を一周すると、次に何を確かめて買うかが見えてきます</li></ul></div>
   <div class="block"><p class="lead">買った株を一度売ってみると、「買う→持つ→売る」の流れが一通りつかめます。利益が出ていなくても売ってOK。経験することが目的です。</p>
    <div class="flow"><span>アプリで「保有銘柄」</span><i>→</i><span>売りたい銘柄を選ぶ</span><i>→</i><span>「売る」で株数（金額）を入力</span><i>→</i><span>取引パスワードで注文</span></div></div>
   <div class="block"><h3>${S.broker?"あなたの証券会社の売り方":"証券会社ごとの売り方"}</h3>${sellGuide()}</div>
@@ -1968,6 +1990,11 @@ function selfcheck(id,title,items,okMsg,ngMsg){
 function b7(){
   const c=(S.checks.t7||[]).length;
   return `${kabuGuide(c>=3?"3つのポイントがそろいました！1株か100円で買ってみましょう":c?`いい調子です。ポイントはあと${3-c}つです`:"気になる銘柄のチャートで、3つのポイントを確かめてみましょう",c>=3)}
+  <div class="help why"><b>なぜ、テクニカル分析で買ってみるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>テクニカル分析は、チャートの値動きや出来高から、売買のタイミングを考える方法です</li>
+    <li>理由を決めてから買うと、あとで振り返ることができます</li>
+    <li>条件がそろっても、必ず値上がりするわけではありません。少額で試しましょう</li></ul></div>
   <div class="block"><p class="lead">必修講義で、ローソク足・移動平均線・出来高を使った分析を学びました。自信がなくても最初はみなさん同じです。学んだことを使って、実際にチャートを見てみましょう。</p></div>
   <div class="block"><h3>チャートで見る3つのポイント</h3>${lens([
     [svgCandle,"ローソク足","直近の高値を更新しているか"],
@@ -1980,6 +2007,11 @@ function b7(){
 function b8(){
   const c=(S.checks.t8||[]).length;
   return `${kabuGuide(c>=3?"準備OK！決めたルールのとおりに売ってみましょう":c?`いい調子です。売る前のチェックはあと${3-c}つです`:"売るときも、学んだルールが大事です。下のチェックで確かめてから売ってみましょう",c>=3)}
+  <div class="help why"><b>なぜ、ルールを決めて売ってみるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>売るときは「もう少し上がるかも」と、気持ちで迷いやすくなります</li>
+    <li>あらかじめ決めたルールがあると、落ち着いて判断しやすくなります</li>
+    <li>買った理由と結果を振り返ると、次の取引に活かせます</li></ul></div>
   <div class="block"><p class="lead">売るタイミングに迷うのは、多くの人が経験することです。</p>
    <div class="bubbles"><span>もう少し上がるかも…</span><span>このタイミングで合ってる？</span></div>
    <p class="lead">テクニカル分析では、買うときだけでなく<b>あらかじめ決めたルールで売ること</b>も大切なポイントです。</p></div>
@@ -1990,6 +2022,11 @@ function b8(){
 function b9(){
   const n=(S.notes.t9||"");
   return `${kabuGuide(n.trim()?"メモができました！売上・利益の伸びも確かめて、少額から買ってみましょう":"まずは「成長しそう」と思える会社を1社見つけて、何で稼いでいるかをメモしてみましょう",!!n.trim())}
+  <div class="help why"><b>なぜ、ファンダメンタルズ分析で買ってみるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>ファンダメンタルズ分析は、会社の売上・利益や事業の内容から、買うかどうかを考える方法です</li>
+    <li>「何で稼いでいる会社か」を言葉にしておくと、値下がりしたときも理由を確かめられます</li>
+    <li>利益が伸びていても、必ず値上がりするわけではありません。少額で試しましょう</li></ul></div>
   <div class="block"><p class="lead">必修講義で「利益が成長する企業は株価も上がりやすい」という考え方を学びました。これをもとに、自分で銘柄を探してみましょう。</p></div>
   <div class="block"><h3>見るのはこの2つ</h3>${lens([
     [svgSales,"売上・利益の推移","直近数年で伸びているか"],
@@ -2001,6 +2038,11 @@ function b9(){
 function b10(){
   const n=(S.notes.t9||"").trim(),c=(S.checks.t10||[]).length;
   return `${kabuGuide(c>=3?"準備OK！買ったときの理由と照らし合わせて売ってみましょう":c?`いい調子です。売る前のチェックはあと${3-c}つです`:"売るときは、買ったときの理由が今も続いているかを確かめましょう",c>=3)}
+  <div class="help why"><b>なぜ、買った理由を確かめて売るの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>株価は日々上下します。値動きだけで判断すると、迷いやすくなります</li>
+    <li>買った理由が今も続いているかを確かめると、持つか売るかを考えやすくなります</li>
+    <li>結果を振り返ると、次の会社選びに活かせます</li></ul></div>
   <div class="block"><p class="lead">売るタイミングに迷うのは、多くの人が経験することです。</p>
    <div class="bubbles"><span>株価が下がったから、売った方がいい？</span><span>決算が悪かったけど、また戻るかも…</span></div>
    <p class="lead">ファンダメンタルズ分析では、株価の上げ下げよりも<b>「買ったときの理由が、今も続いているか」</b>で売るかどうかを考えます。</p></div>
