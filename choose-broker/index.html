@@ -542,7 +542,7 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzfig.wzshot img{width:min(100%,360px);height:auto;max-height:none}
 .wz .wznav{position:sticky;bottom:0;background:var(--surface);padding:10px 0 4px;z-index:2}
 .mxb{display:inline-block;padding:1px 10px;border-radius:6px;color:#fff;font-weight:800;line-height:1.7;white-space:nowrap}
-.mxb.or{background:#FF7200}.mxb.gr{background:#2FB874}.mxb.rd{background:#CC0000}
+.mxb.or{background:#FF7200}.mxb.gr{background:#2FB874}.mxb.rd{background:#CC0000}.mxb.sb{background:#D43C16}
 .btn.fill.mxlink{background:#FF7200;border-color:#FF7200;color:#fff}
 .wzgal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;align-items:flex-start}
 .wzgal figure{margin:0;flex:0 0 min(80%,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
@@ -1836,6 +1836,7 @@ function fundGuide(){
   </div></details>`;
 }
 
+const TIMG={};
 function tsuSteps(k){
   const pre=`<p class="small muted">始める前に、証券口座への入金（1-3）を確かめておきます。ファンドは、この下の「積み立てるファンドの選び方」を目安に選びます。</p>`;
   if(k==="rakuten")return [
@@ -1846,12 +1847,16 @@ function tsuSteps(k){
     {t:"目論見書（ファンドの説明書）を確認する",b:`<p><b>「未閲覧の書面を確認する」</b>を押して目論見書を読み、<b>「同意して次へ」</b>を押します。</p><p class="small muted">最新の書面を閲覧済みの場合は、そのまま進めます。</p>`},
     {t:"引落方法と積立指定日を選ぶ",b:`${scr("引落方法を選ぶ",[{r:"証券口座（楽天銀行マネーブリッジ）"},{r:"楽天カードクレジット決済"},{r:"楽天ペイ残高"},{r:"その他金融機関"},{f:"積立指定日"},{b:"次へ"}])}<p>どこからお金を払うかを選び、積立指定日を決めて「次へ」を押します。入金したお金から払う場合は<b>「証券口座」</b>です。</p><p class="small muted">楽天カードの場合、積立指定日は決まっています。</p>`},
     {t:"内容を確認して「設定する」を押す",b:`${scr("設定内容の確認",[{t:"ファンド・金額・引落方法・初回買付日"},{f:"取引暗証番号"},{b:"設定する"}])}<p>内容と<b>初回買付日</b>を確かめ、<b>取引暗証番号</b>を入力して「設定する」を押します。これで完了です。</p><p class="small muted">あとから確かめるときは「メニュー」→「NISA」→「積立設定」です。申し込みには締切日があるため、初回の買付が翌々月になることもあります。</p>`}];
+  
+  const pic=(n,alt)=>`<figure class="wzfig wzshot wide"><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`;
+  const gal=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
   return [
-    {t:"「投信つみたてアプリ」でファンドを開く",b:`${pre}<p><b>SBI証券 投信つみたてアプリ</b>を開いてログインし、ファンドを検索して、積み立てたいファンドの画面を開きます。</p><div class="acts">${extTab(BROKERS.sbi.tsuApp,"アプリの公式ガイドを開く","ghost")}</div><p class="small muted">NISAの口座で積み立てる場合は、「NISAつみたて投資枠」の対象のファンドから選びます。</p>`},
-    {t:"「積立」ボタンを押す",b:`${scr("ファンドの画面",[{t:"ファンド名・チャートなど"},{b:"積立"}])}<p>ファンドの画面の<b>「積立」</b>を押します。</p>`},
-    {t:"目論見書（ファンドの説明書）を確認する",b:`${scr("目論見書を確認する",[{r:"未確認の書面は黄色で表示されます"},{b:"次へ"}])}<p>表示された書面をすべて開いて確認し、<b>「次へ」</b>を押します。</p>`},
-    {t:"積立の条件を入力する",b:`${scr("積立設定",[{f:"預り区分（NISA つみたて投資枠）"},{f:"決済方法"},{f:"積立コース（毎月）と日付"},{f:"金額"},{f:"取引パスワード"},{b:"設定確認"}])}<ul><li><b>預り区分</b>：NISAで積み立てる場合は「つみたて投資枠」</li><li><b>決済方法</b>：入金したお金から払う場合は「現金」</li><li><b>積立コース</b>：「毎月」と日付を選ぶ</li><li><b>金額</b>：無理のない金額</li></ul><p><b>取引パスワード</b>を入れて「設定確認」を押します。各項目の右の「？」で説明が見られます。</p>`},
-    {t:"内容を確認して「設定申込」を押す",b:`${scr("設定内容の確認",[{t:"ファンド・金額・預り区分・決済方法"},{b:"設定申込"}])}<p>内容を確かめて<b>「設定申込」</b>を押すと完了です。</p><p class="small muted">あとから確かめるときは、アプリの「ホーム」→「積立設定状況」です。</p>`}];
+    {t:"「投信つみたてアプリ」を開いて「検索」を押す",b:`${pre}<p><b>SBI証券 投信つみたてアプリ</b>を開いてログインし、下のメニューの<b>「検索」</b>を押します。</p>${pic(1,"投信つみたてアプリの下のメニューの検索ボタン")}<div class="acts">${extTab(BROKERS.sbi.tsuApp,"アプリの公式ガイドを開く","ghost")}</div>`},
+    {t:"ファンドを探して「積立」を押す",b:`<p>積み立てたいファンドを探して、<span class="mxb sb">積立</span> を押します。</p>${pic(2,"ファンド検索の画面の積立ボタン")}<p class="small muted">NISAの口座で積み立てる場合は、「NISA（つみたて）」の表示があるファンドから選びます。</p>`},
+    {t:"目論見書（ファンドの説明書）を確認する",b:`<p>目論見書の確認が表示されたら、書面をすべて開いて読み、次へ進みます。</p>`},
+    {t:"積立の条件を入力する",b:`<ul><li><b>決済方法</b>：入金したお金から払う場合は「現金」</li><li><b>預り区分</b>：NISAで積み立てる場合は<b>「NISA（つみたて）」</b><br><span class="small muted">図は「特定/一般」が選ばれた状態なので、選び直します</span></li><li><b>積立コース</b>：「毎月」と、注文希望日を選ぶ</li><li><b>積立金額</b>：無理のない金額（100円から）</li><li><b>ボーナス月設定</b>：任意です</li></ul><p><b>取引パスワード</b>を入力して「設定確認」を押します。</p>${gal([[3,"条件を選ぶ"],[4,"パスワードを入力"]])}`},
+    {t:"内容を確認して「設定申込」を押す",b:`<p>金額、預り区分、注文希望日などを確かめて、<span class="mxb sb">設定申込</span> を押します。</p>${pic(5,"設定内容の確認画面")}`},
+    {t:"受付完了。設定を確かめる",b:`<p>この画面が出たら、設定は完了です。</p>${pic(6,"設定を受け付けました、の画面")}<p>あとから確かめるときは、アプリの<b>「ホーム」→「積立設定状況」</b>です。</p>${pic(7,"ホームの積立設定状況ボタン")}`,done:true}];
 }
 function b4(){
   const rk=S.broker==="rakuten";
