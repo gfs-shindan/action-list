@@ -549,6 +549,11 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzgal figure:only-child{margin:0 auto}.wzgal figcaption{font-size:13px;font-weight:800;color:var(--teal)}
 .wzgal img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .wzfig.wzshot.wide img{width:100%;max-width:560px}
+.tsurow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;margin:8px 0}
+.tsurow figure{margin:0;display:flex;flex-direction:column;gap:6px}.tsurow figcaption{font-size:12px;font-weight:800;color:var(--teal);min-height:3em}
+.tsurow img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}.tsurow img.ic{border:0;background:none}
+.acts.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts.row>a{justify-content:center;text-align:center;padding-inline:6px;font-size:13px;margin:0}
+@media (min-width:900px){.tsurow{grid-template-columns:140px 340px;justify-content:center;gap:24px}.tsurow figcaption{min-height:0}}
 
 @media (min-width:900px){.wzfig.wzshot.wide.tsushot img{width:auto;max-width:min(100%,340px);max-height:48vh}
 .wzgal.tsugal{justify-content:center}.wzgal.tsugal figure{flex-basis:250px}}
@@ -2549,9 +2554,10 @@ function tsuSteps(k){
   const pic=(n,alt)=>`<figure class="wzfig wzshot wide tsushot"><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`;
   const gal=list=>`<div class="wzgal tsugal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
   return [
-    {t:"このアプリをタップする",b:`${pre}<p>スマホで、このアイコンの<b>「SBI証券 投信つみたてアプリ」</b>をタップして、ログインします。</p><figure class="wzfig"><img src="${TIMG.t0}" alt="SBI証券 投信つみたてアプリのアイコン" style="width:96px;border:0;background:none"></figure>
-<div class="help"><b>アプリを入れていない方は、先にダウンロードが必要です（無料）</b><div class="acts">${extTab("https://apps.apple.com/jp/app/id1441280242","iPhoneの方（App Store）","ghost")}${extTab("https://play.google.com/store/apps/details?id=jp.co.sbisec.fundrsv","Androidの方（Google Play）","ghost")}</div></div>
-<p>ログインしたら、下のメニューの<b>「検索」</b>か<b>「ランキング」</b>から、ファンドを探せます。</p>${pic(1,"投信つみたてアプリの下のメニューの検索ボタンとランキングボタン")}<div class="acts">${extTab(BROKERS.sbi.tsuApp,"アプリの公式ガイドを開く","ghost")}</div>`},
+    {t:"このアプリをタップする",b:`${pre}<p>スマホで、このアイコンの<b>「SBI証券 投信つみたてアプリ」</b>をタップしてログインし、下のメニューの<b>「検索」</b>か<b>「ランキング」</b>から、ファンドを探します。</p>
+<div class="tsurow"><figure><figcaption>① このアプリをタップ</figcaption><img class="ic" src="${TIMG.t0}" alt="SBI証券 投信つみたてアプリのアイコン"></figure><figure><figcaption>② 「検索」か「ランキング」</figcaption><img src="${TIMG.t1}" alt="投信つみたてアプリの下のメニューの検索ボタンとランキングボタン"></figure></div>
+<div class="help"><b>アプリを入れていない方は、先にダウンロードが必要です（無料）</b><div class="acts row">${extTab("https://apps.apple.com/jp/app/id1441280242","iPhone版","ghost")}${extTab("https://play.google.com/store/apps/details?id=jp.co.sbisec.fundrsv","Android版","ghost")}</div></div>
+<div class="acts">${extTab(BROKERS.sbi.tsuApp,"アプリの公式ガイドを開く","ghost")}</div>`},
     {t:"ファンドを探して「積立」を押す",b:`<p>積み立てたいファンドを探して、<span class="mxb sb">積立</span> を押します。</p>${pic(2,"ファンド検索の画面の積立ボタン")}<p class="small muted">NISAの口座で積み立てる場合は、「NISA（つみたて）」の表示があるファンドから選びます。</p><p class="small muted">投資信託の商品によっては、積立が使えないものもあります。</p>`},
     {t:"目論見書（ファンドの説明書）を確認する",b:`<p>目論見書の確認が表示されたら、書面をすべて開いて読み、次へ進みます。</p>`},
     {t:"積立の条件を入力する",b:`<ul><li><b>決済方法</b>：入金したお金から払う場合は「現金」</li><li><b>預り区分</b>：NISAのつみたて投資枠で積み立てる場合は<b>「NISA（つみたて）」</b><br><span class="small muted">図は「特定/一般」が選ばれた状態です。「NISA（成長）」や「特定/一般」で積み立てる場合は、そちらを選びます</span></li><li><b>積立コース</b>：「毎月」と、注文希望日を選ぶ</li><li><b>積立金額</b>：無理のない金額（100円から）</li><li><b>ボーナス月設定</b>：任意です</li></ul><p><b>取引パスワード</b>を入力して「設定確認」を押します。</p>${gal([[3,"条件を選ぶ"],[4,"パスワードを入力"]])}`},
