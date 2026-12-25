@@ -1593,6 +1593,38 @@ function sbiSetupSteps(){
   const ask={t:"投資の質問に答える",b:`<p><b>正解はありません。今の状況を、そのまま選びます。</b></p><ul>${qa.map(([q,a])=>`<li><b>${q}</b>：${a}</li>`).join("")}</ul><p>このあと<b>アンケート</b>に答えます。信用取引・FXなどの口座の案内は、<b>必要な方だけ</b>申し込みます。不要な方は<b>「あとで申し込む」</b>を押します。</p><p class="small muted">登録が終わると、10〜15分ほどで株価の情報などが使えるようになります。</p>`};
   return [open,ask];
 }
+
+const MONEX_STOP={on:true,asof:"2026年12月25日"};
+function monexNotice(){
+  return `<div class="help why"><b>マネックス証券をえらんだ方へ（${MONEX_STOP.asof}時点）</b>
+    <ul class="small" style="margin:6px 0 0;padding-left:1.3em"><li>いま、マネックス証券の<b>サイトとアプリからは口座を開設できません</b></li>
+    <li><b>d払いアプリ</b>を使っている方は、アプリの中からネットで申し込めます</li>
+    <li>それ以外の方は、<b>郵送のみ</b>の受付です</li></ul></div>`;
+}
+function monexAsk(){
+  const v=S.mdp||"";
+  const opt=(x,t,d)=>`<button class="btn mnopt" data-mdp="${x}" aria-pressed="${v===x}"><b>${v===x?"✓ ":""}${t}</b><small>${d}</small></button>`;
+  return `<div class="mnbox"><p class="mnq">d払いアプリを使っていますか？</p><div class="mnopts">${opt("yes","使っている","アプリからネットで申し込みます")}${opt("no","使っていない","郵送で申し込みます")}</div></div>`;
+}
+function monexSteps(route,input,setup,check){
+  if(S.mdp==="yes")return [
+    {t:"d払いアプリで「かんたん資産運用」を開く",b:`${scr("d払いアプリ",[{t:"ホーム画面や機能の一覧から探します"},{b:"かんたん資産運用"}])}<p>「かんたん資産運用」から、マネックス証券の口座開設の申し込みに進みます。dアカウントでログインした状態で行います。</p>`},
+    {t:"お客さま情報を登録する",b:`${scr("お客さま情報の登録",[{f:"氏名"},{f:"住所"},{b:"次へ"}])}<p>画面の案内に沿って、氏名・住所などを入力します。</p>`},
+    {t:"投資の情報を登録する",b:`<p>表示された選択肢から、自分に当てはまるものを選びます。次の項目を聞かれたら、こう選びます。</p>${input.b}`},
+    {t:"本人確認をする",b:`${scr("本人確認",[{t:"マイナンバーカードをスマホで読み取ります"},{b:"読み取る"}])}<p>マイナンバーカードを読み取ります。暗証番号を求められたら入力します。</p>${route==="card"?"":`<p class="small muted">公式の案内で確認できた方法は、マイナンバーカードの読み取りです。カードがない方は、画面で選べる書類を確かめて、進めないときは郵送で申し込んでください（上で「使っていない」を選ぶと手順が出ます）。</p>`}`},
+    {t:"開設を待つ",b:`<p>ネットで申し込んだ場合、開設までは<b>2〜3営業日ほど</b>です。届く案内（メールなど）を確認して、ログインIDやパスワードをなくさないように保管します。</p><p class="small muted">dアカウントとの連携に、数日かかることもあります。</p>`},
+    setup,check];
+  const docs=route==="none"?`<ol><li>証券総合取引口座 開設申込書（氏名などを確認して署名）</li><li>本人確認書類（現住所が書かれた書類のコピー）</li><li>個人番号提供書（同封の用紙の指示に従う）</li><li>住民票の写し（マイナンバー記載あり）</li></ol>`
+    :`<ol><li>口座開設の申込書（氏名などを確認して署名）</li><li>マイナンバー確認書類（${route==="card"?"マイナンバーカードのコピー":"通知カードのコピー"}）</li><li>本人確認書類のコピー</li></ol><p class="small muted">使える書類の組み合わせは、同封の案内で確認してください。</p>`;
+  return [
+    {t:"口座開設の書類を請求する",b:`<p>ここだけは、マネックス証券のページで操作します。<b>郵送での口座開設（書類の請求）</b>を選んで、氏名・住所などを入力します。終わったら、この画面に戻ってください。</p><div class="acts">${extTab("https://info.monex.co.jp/account/flow.html","マネックス証券の口座開設の案内を開く","fill")}</div>${TAB_NOTE}`},
+    {t:"書類が届くのを待つ",b:`<p>口座開設の書類一式が郵送で届きます。早ければ2〜3日ほどです。</p>${gim("i26","書類が届く")}`},
+    {t:"申込書に記入する（迷いやすいところ）",b:input.b},
+    {t:"書類をそろえる",b:docs},
+    {t:"返信用封筒で返送する",b:`<p>そろえた書類を返信用封筒に入れて、ポストに出します。</p>${gim("i27","書類を郵送する")}`},
+    {t:"開設の通知を受け取る",b:`<p>開設の通知が郵送で届きます。郵送で申し込んだ場合、開設までは<b>1週間から10日ほど</b>です。</p>`},
+    setup,check];
+}
 function wzOpenSteps(){
   const k=wzKind(),route=S.mn,paper=route==="none";
   if(k==="rakuten")return rakutenSteps(route);
@@ -1607,6 +1639,7 @@ function wzOpenSteps(){
   const check={t:"取引を始める前に確認する",b:`<ul><li>口座開設のお知らせを受け取った</li><li>マイナンバーの提出・登録が完了した（審査中や未登録ではない）</li><li>必要な初期設定が終わった</li><li>ログインできて、取引の制限がない</li></ul>${gim("i32","取引の確認")}<p><b>全部できたら、このステージはクリアです。</b></p>`,done:true};
   const docs=route==="notice"?"通知カードと、運転免許証などの本人確認書類":"マイナンバー入りの住民票と、運転免許証などの本人確認書類";
   if(k==="sbi")return [...sbiFirstSteps(),...sbiIdSteps(route),...sbiSetupSteps(),check];
+  if(k==="monex"&&MONEX_STOP.on)return monexSteps(route,input,setup,check);
   if(route==="card")return [
     {t:"マイナンバーカードを手元に用意する",b:`<p>有効期限内で、氏名・住所が今のままかを確かめます。</p>${gim("i1","マイナンバーカードの見本")}`},
     open,input,
@@ -1651,10 +1684,15 @@ function wizard(id,steps){
     <div class="wznav"><button class="btn ghost" data-wz="${i-1}" data-wzid="${id}" ${i?"":"disabled"}>← 戻る</button>${i<n-1?`<button class="btn fill wznext" data-wz="${i+1}" data-wzid="${id}">次へ →</button>`:`<button class="btn ghost" data-wz="0" data-wzid="${id}">最初から見る</button>`}</div></div>`;
 }
 function openGuide(){
+  const stop=S.broker==="monex"&&MONEX_STOP.on;
+  return (stop?monexNotice():"")+openGuideBody(stop);
+}
+function openGuideBody(stop){
   if(!S.mn||S.mn==="no")return `<div class="help">上の「まず、マイナンバーの準備」に答えると、あなたに合った手順が出ます。</div>`;
   const opts=[...Object.entries(BROKERS).map(([k,b])=>[k,b.name]),["other","その他の証券会社"]];
   if(!S.broker)return `<div class="block"><h3>どの証券会社で開設しますか？</h3><div class="swb-opts">${opts.map(([k,n])=>`<button data-broker="${k}" data-sw="1">${n}</button>`).join("")}</div></div>`;
-  return `<div class="block"><h3>${esc(bname())}の開設手順</h3>${wizard("open-"+wzKind()+"-"+S.mn,wzOpenSteps())}</div>`;
+  if(stop&&!S.mdp)return monexAsk();
+  return `${stop?monexAsk():""}<div class="block"><h3>${esc(bname())}の開設手順${stop?S.mdp==="yes"?"（d払いアプリ）":"（郵送）":""}</h3>${wizard("open-"+wzKind()+"-"+S.mn+(stop?"-"+S.mdp:""),wzOpenSteps())}</div>`;
 }
 function mnReady(){return S.mn==="card"||((S.mn==="notice"||S.mn==="none")&&!!S.mnOk)}
 function mnBox(){
@@ -1708,7 +1746,7 @@ function b2(){
    <div class="brokers">${otherCard("口座開設")}${brokerOrder().map(k=>{const b=BROKERS[k];return `
     <div class="bcard ${S.broker===k?"main mine"+(swFlash?" flash":""):(S.broker?"sub":b.tier)}">
      <div class="bh"><h3>${b.name}</h3>${mineTag(k)}${S.broker&&S.broker!==k?`<button class="swbtn" data-broker="${k}" data-sw="1">この会社に変更</button>`:""}</div>
-     <div class="acts">${b.open.sp?ext(b.open.sp,"スマホの場合",S.broker===k?"fill":""):""}${b.open.pc?ext(b.open.pc,"PCの場合","ghost"):""}${b.open.vid?ext(b.open.vid,"動画","ghost vid"):""}</div>
+     <div class="acts">${k==="monex"&&MONEX_STOP.on?`<p class="small muted" style="margin:0">サイト・アプリからの新規開設は停止中です（${MONEX_STOP.asof}時点）</p>`:""}${b.open.sp&&!(k==="monex"&&MONEX_STOP.on)?ext(b.open.sp,"スマホの場合",S.broker===k?"fill":""):""}${b.open.pc?ext(b.open.pc,"PCの場合","ghost"):""}${b.open.vid&&!(k==="monex"&&MONEX_STOP.on)?ext(b.open.vid,"動画","ghost vid"):""}</div>
     </div>`}).join("")}</div>
    <p class="pr">※ 一部プロモーションを含む場合があります。発生した収益はGFSのサービス向上に還元します。</p></div></div></details>
   ${ready?"":"</div></details>"}
@@ -2292,6 +2330,8 @@ document.addEventListener("click",e=>{
   if(wzb){S.wz=Object.assign({},S.wz,{[wzb.dataset.wzid]:+wzb.dataset.wz});save();const id="wz-"+wzb.dataset.wzid;render(true);const w=document.getElementById(id);w&&w.scrollIntoView({block:"nearest"});return}
   const dv=e.target.closest("[data-dev]");
   if(dv){S.dev=dv.dataset.dev;save();render(true);return}
+  const mdp=e.target.closest("[data-mdp]");
+  if(mdp){S.mdp=mdp.dataset.mdp;save();render(true);return}
   const mn=e.target.closest("[data-mn]");
   if(mn){S.mn=mn.dataset.mn;S.mnOk=false;save();render(true);return}
   const mo=e.target.closest("[data-mnok]");
