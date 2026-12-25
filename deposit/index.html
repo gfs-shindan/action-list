@@ -880,7 +880,7 @@ function monexSteps(route,input,setup,check){
   
   const gal=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③④⑤⑥"[i]} ${alt}</figcaption><img src="${GIMG["m"+n]}" alt="${alt}"></figure>`).join("")}</div>${list.length>1?`<p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`:""}`;
   return [
-    {t:"「郵送で申込む」を押す",b:`<p>ここからの入力は、マネックス証券のページで行います。開いたら、オレンジの<b>「郵送で申込む」</b>を押します。この画面に戻りながら進めてください。</p><div class="acts">${extTab("https://info.monex.co.jp/account/flow.html","マネックス証券の口座開設の案内を開く","fill")}</div>${TAB_NOTE}${gal([[1,"このボタンを押す"]])}`},
+    {t:"「郵送で申込む」に進む",b:`<p>ここからの入力は、マネックス証券のページで行います。開いたら、下のほうの<b>「郵送で申込む」</b>という見出しまで進みます。</p><div class="acts">${extTab("https://info.monex.co.jp/account/flow.html","マネックス証券の口座開設の案内を開く","fill")}</div>${TAB_NOTE}<ol><li><b>「？ 郵送での申込み方法」</b>を押して開く</li><li>開いた中の下にある、オレンジの<b>「郵送で申込む」</b>を押す</li></ol>${gal([[12,"ここを押して開く"],[1,"このボタンを押す"]])}<p class="small muted">画面の下に出る赤い「かんたん資産運用」のボタンは、d払いアプリ用です。郵送の方は押しません。</p>`},
     {t:"ご本人の情報を入力する",b:`<p>氏名・性別・生年月日・メールアドレス・電話番号・住所を入力します。</p>${gal([[2,"氏名など"],[3,"連絡先と住所"]])}`},
     {t:"特定口座とNISAを選ぶ",b:`<ul><li>特定口座は<b>「開設する（源泉徴収あり・配当等の受入あり）」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li><li>NISAがはじめての方は<b>「NISA・こどもNISAを申込む」</b><br><span class="small muted">ほかの会社を含めてNISA口座を開いたことがある方は、下の選択肢を選びます</span></li></ul>${gal([[4,"特定口座"],[5,"NISA口座"]])}`},
     {t:"職業などの質問に答える",b:`<p>職業、内部者にあたるか、国籍、米国納税義務、住んでいる国を、ご自身に合わせて選びます。</p>${gal([[6,"内部者の質問"],[7,"国籍と住んでいる国"]])}`},
