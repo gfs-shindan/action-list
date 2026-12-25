@@ -541,6 +541,9 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzmock .mkr.on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);font-weight:800}.wzmock .mkr.on i{border-color:var(--teal);background:var(--teal)}
 .wzfig.wzshot img{width:min(100%,360px);height:auto;max-height:none}
 .wz .wznav{position:sticky;bottom:0;background:var(--surface);padding:10px 0 4px;z-index:2}
+.mxb{display:inline-block;padding:1px 10px;border-radius:6px;color:#fff;font-weight:800;line-height:1.7;white-space:nowrap}
+.mxb.or{background:#FF7200}.mxb.gr{background:#2FB874}.mxb.rd{background:#CC0000}
+.btn.fill.mxlink{background:#FF7200;border-color:#FF7200;color:#fff}
 .wzgal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;align-items:flex-start}
 .wzgal figure{margin:0;flex:0 0 min(80%,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
 .wzgal figure:only-child{margin:0 auto}.wzgal figcaption{font-size:13px;font-weight:800;color:var(--teal)}
@@ -876,10 +879,10 @@ function monexSteps(route,input,setup,check){
   if(monexMode()==="yes")return [
     {t:"申し込む前に用意する",b:`<ul><li><b>d払いアプリ</b>（最新版にしておく）</li><li><b>dアカウント</b>（d払いアプリで使っているもの）</li><li><b>マイナンバーカード</b>（本人確認に使います）</li></ul><p class="small muted">18歳以上などの申込条件があります。申し込みには、dアカウントの連携と、特定口座を同時に開くことが必要です。</p>`},
     {t:"d払いアプリで「かんたん資産運用」を開く",b:`<ol><li>d払いアプリを起動する</li><li>ホーム画面で<b>「かんたん資産運用」</b>のアイコンを探す</li><li>アイコンを押す</li></ol><p class="small muted">アイコンが見つからないときは、アプリを最新版に更新します。</p>`},
-    {t:"口座開設の申し込みに進む",b:`<p>口座開設のボタンを押して、画面の案内に沿ってdアカウントの連携と、申込条件・書面の確認をします。</p>${dpic("dp1","かんたん資産運用の画面の口座開設ボタン")}<p class="small muted">すでにマネックス証券の口座がある方は、新しく開かずに、dアカウントの連携に進みます。</p>`},
+    {t:"口座開設の申し込みに進む",b:`<p><span class="mxb rd">今すぐ口座開設</span> のような口座開設のボタンを押して、画面の案内に沿ってdアカウントの連携と、申込条件・書面の確認をします。</p>${dpic("dp1","かんたん資産運用の画面の口座開設ボタン")}<p class="small muted">すでにマネックス証券の口座がある方は、新しく開かずに、dアカウントの連携に進みます。</p>`},
     {t:"お客さま情報と投資の情報を入力する",b:`<ul><li>氏名・住所などを入力し、投資の情報は自分に合うものを選ぶ</li><li>口座の種類は<b>「特定口座・源泉徴収あり」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li><li>NISAの申し込みは<b>任意</b>です<br><span class="small muted">ほかの会社でNISA口座を持っている方がマネックスに移すには、金融機関変更の手続きが必要です</span></li></ul>`},
     {t:"マイナンバーカードで本人確認をする",b:`<p>本人確認の書類は<b>マイナンバーカード</b>を選び、画面の指示に従ってカードを読み取ります。暗証番号を求められたら入力します。</p>${dpic("dp2","本人確認書類を選ぶ画面")}`},
-    {t:"内容を確認して申し込む",b:`<p>氏名・住所、口座の申込内容、書面や同意事項を確認して、<b>「申込む」</b>を押します。</p>${dpic("dp3","申込み情報の確認画面")}`},
+    {t:"内容を確認して申し込む",b:`<p>氏名・住所、口座の申込内容、書面や同意事項を確認して、<span class="mxb rd">申込む</span> を押します。</p>${dpic("dp3","申込み情報の確認画面")}`},
     {t:"申込完了。開設の案内を待つ",b:`<p>後日、マネックス証券からログイン情報（IDと初期パスワード）がメールで届きます。開設は最短で翌営業日ですが、年末年始は時間がかかることがあります。</p>${dpic("dp4","申込み完了の画面")}<p class="small muted">「申込完了」の時点では、まだ口座は開設されていません。</p>`},
     setup,check];
   const docs=route==="none"?`<ol><li>証券総合取引口座 開設申込書（氏名などを確認して署名）</li><li>本人確認書類（現住所が書かれた書類のコピー）</li><li>個人番号提供書（同封の用紙の指示に従う）</li><li>住民票の写し（マイナンバー記載あり）</li></ol>`
@@ -887,11 +890,11 @@ function monexSteps(route,input,setup,check){
   
   const gal=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③④⑤⑥"[i]} ${alt}</figcaption><img src="${GIMG["m"+n]}" alt="${alt}"${n===13?` style="border:0;background:none"`:""}></figure>`).join("")}</div>${list.length>1?`<p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`:""}`;
   return [
-    {t:"「郵送で申込む」に進む",b:`<p>ここからの入力は、マネックス証券のページで行います。開いたら、下のほうの<b>「郵送で申込む」</b>という見出しまで進みます。</p><div class="acts">${extTab("https://open.monex.co.jp/open/servlet/ITS/account/AcOpenInfo2","マネックス証券の口座開設の案内を開く","fill")}</div>${TAB_NOTE}<ol><li><b>「？ 郵送での申込み方法」</b>を押して開く</li><li>開いた中の下にある、オレンジの<b>「郵送で申込む」</b>を押す</li></ol>${gal([[12,"ここを押して開く"],[1,"このボタンを押す"]])}<p class="small muted">画面の下に出る赤い「かんたん資産運用」のボタンは、d払いアプリ用です。郵送の方は押しません。</p>`},
+    {t:"「郵送で申込む」に進む",b:`<p>ここからの入力は、マネックス証券のページで行います。開いたら、下のほうの<b>「郵送で申込む」</b>という見出しまで進みます。</p><div class="acts">${extTab("https://open.monex.co.jp/open/servlet/ITS/account/AcOpenInfo2","マネックス証券の口座開設の案内を開く","fill mxlink")}</div>${TAB_NOTE}<ol><li><b>「？ 郵送での申込み方法」</b>を押して開く</li><li>開いた中の下にある <span class="mxb or">郵送で申込む</span> を押す</li></ol>${gal([[12,"ここを押して開く"],[1,"このボタンを押す"]])}<p class="small muted">画面の下に出る <span class="mxb rd">「かんたん資産運用」から申込む</span> は、d払いアプリ用です。郵送の方は押しません。</p>`},
     {t:"ご本人の情報を入力する",b:`<p>氏名・性別・生年月日・メールアドレス・電話番号・住所を入力します。</p>${gal([[2,"氏名など"],[3,"連絡先と住所"]])}`},
     {t:"特定口座とNISAを選ぶ",b:`<ul><li>特定口座は<b>「開設する（源泉徴収あり・配当等の受入あり）」</b><br><span class="small muted">税金の計算と支払いを、証券会社が代わりにしてくれます</span></li><li>NISAの申し込みは<b>任意</b>です。まだNISA口座を開いたことがなく、申し込みたい方は<b>「NISA・こどもNISAを申込む」</b><br><span class="small muted">開いたことがある方（ほかの会社を含む）、あとで申し込む方、申し込まない方は、下の選択肢を選びます</span></li></ul>${gal([[4,"特定口座"],[5,"NISA口座"]])}`},
     {t:"職業などの質問に答える",b:`<p>職業、内部者にあたるか、国籍、米国納税義務、住んでいる国を、ご自身に合わせて選びます。</p>${gal([[6,"内部者の質問"],[7,"国籍と住んでいる国"]])}`},
-    {t:"確認して、申し込む",b:`<p>キャンペーンコードは、持っている方だけ入力します。「同時に申込む」の2つは、使う予定がなければチェックしません。内容を読んで<b>「承諾して進む」</b>、確認画面で<b>「この内容で申込む」</b>を押します。</p>${gal([[8,"同時に申込む"],[9,"承諾して進む"],[10,"申し込む"]])}`},
+    {t:"確認して、申し込む",b:`<p>キャンペーンコードは、持っている方だけ入力します。「同時に申込む」の2つは、使う予定がなければチェックしません。内容を読んで <span class="mxb gr">承諾して進む</span>、確認画面で <span class="mxb gr">この内容で申込む</span> を押します。</p>${gal([[8,"同時に申込む"],[9,"承諾して進む"],[10,"申し込む"]])}`},
     {t:"受付完了。書類が届くのを待つ",b:`<p>この画面が出たら、書類の請求は完了です。画面を閉じると、口座開設キットが数日で郵送されます。</p>${gal([[11,"受付完了の画面"],[13,"届く封筒"]])}<p class="small muted">こんな黄色い封筒が届きます（「口座開設キット在中」と書かれています）。</p>`},
     {t:"書類をそろえる",b:`<p>届いたキットの案内を読んで、申込書に記入し、書類をそろえます。</p>${docs}<div class="help"><b>ご注意：</b>マイナンバーの書類の不備で、開設が遅れることが多くなっています。同封の案内で、使える書類の組み合わせを確認してください。</div>`},
     {t:"返信用封筒で返送する",b:`<p>そろえた書類を返信用封筒に入れて、ポストに出します。返送してから<b>1週間ほど</b>で開設が完了します。開設の通知は<b>簡易書留（転送不要）</b>で届くので、登録した住所で受け取ります。発送されるときには、メールでも連絡が来ます。</p>${gim("i27","書類を郵送する")}`},
