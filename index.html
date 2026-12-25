@@ -549,6 +549,9 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 .wzgal figure:only-child{margin:0 auto}.wzgal figcaption{font-size:13px;font-weight:800;color:var(--teal)}
 .wzgal img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
 .wzfig.wzshot.wide img{width:100%;max-width:560px}
+
+@media (min-width:900px){.wzfig.wzshot.wide.tsushot img{width:auto;max-width:min(100%,340px);max-height:48vh}
+.wzgal.tsugal{justify-content:center}.wzgal.tsugal figure{flex-basis:250px}}
 .rec{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
 </style>
 
@@ -2543,8 +2546,8 @@ function tsuSteps(k){
     {t:"引落方法と積立指定日を選ぶ",b:`${scr("引落方法を選ぶ",[{r:"証券口座（楽天銀行マネーブリッジ）"},{r:"楽天カードクレジット決済"},{r:"楽天ペイ残高"},{r:"その他金融機関"},{f:"積立指定日"},{b:"次へ"}])}<p>どこからお金を払うかを選び、積立指定日を決めて「次へ」を押します。入金したお金から払う場合は<b>「証券口座」</b>です。</p><p class="small muted">楽天カードの場合、積立指定日は決まっています。</p>`},
     {t:"内容を確認して「設定する」を押す",b:`${scr("設定内容の確認",[{t:"ファンド・金額・引落方法・初回買付日"},{f:"取引暗証番号"},{b:"設定する"}])}<p>内容と<b>初回買付日</b>を確かめ、<b>取引暗証番号</b>を入力して「設定する」を押します。これで完了です。</p><p class="small muted">あとから確かめるときは「メニュー」→「NISA」→「積立設定」です。申し込みには締切日があるため、初回の買付が翌々月になることもあります。</p>`}];
   
-  const pic=(n,alt)=>`<figure class="wzfig wzshot wide"><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`;
-  const gal=list=>`<div class="wzgal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
+  const pic=(n,alt)=>`<figure class="wzfig wzshot wide tsushot"><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`;
+  const gal=list=>`<div class="wzgal tsugal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["t"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
   return [
     {t:"「投信つみたてアプリ」でファンドを探す",b:`${pre}<p><b>SBI証券 投信つみたてアプリ</b>を開いてログインし、下のメニューの<b>「検索」</b>か<b>「ランキング」</b>から、ファンドを探せます。</p>${pic(1,"投信つみたてアプリの下のメニューの検索ボタンとランキングボタン")}<div class="acts">${extTab(BROKERS.sbi.tsuApp,"アプリの公式ガイドを開く","ghost")}</div>`},
     {t:"ファンドを探して「積立」を押す",b:`<p>積み立てたいファンドを探して、<span class="mxb sb">積立</span> を押します。</p>${pic(2,"ファンド検索の画面の積立ボタン")}<p class="small muted">NISAの口座で積み立てる場合は、「NISA（つみたて）」の表示があるファンドから選びます。</p><p class="small muted">投資信託の商品によっては、積立が使えないものもあります。</p>`},
