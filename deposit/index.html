@@ -558,6 +558,18 @@ details.later>.later-in{display:flex;flex-direction:column;gap:16px;padding-top:
 @media (min-width:900px){.wzfig.wzshot.wide.tsushot img{width:auto;max-width:min(100%,340px);max-height:48vh}
 .wzgal.tsugal{justify-content:center}.wzgal.tsugal figure{flex-basis:250px}}
 .rec{display:inline-block;margin-left:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+
+@media (max-width:899px){
+:root{--muted:#34423f;--teal:#006b62;--amber:#85500a;--line:#c2d0cd}
+body{font-weight:500;-webkit-font-smoothing:auto}
+.app{zoom:1.15}
+body .app .seg button{padding-inline:6px;gap:6px;white-space:nowrap}
+body .app a.next .t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+body .app .pager button b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+body .app :is(.small,.qcard .note,.memo,.brokerline,.dhead .meta,.back,.steps .st p,.vcard small,.help,.wzcount,.wzfig figcaption,.wzgal figcaption,.tsurow figcaption,.acts.row>a,.howfig figcaption,.fg summary small,.hero p,.hero .eyebrow,.trow .tt small,.chip,.next .eyebrow,.note,.hint,.foot,.foot button,.disc,.bk-launch small,.points li,.bcard ul,.selfcheck label,.linkbtn,.mymemo .st,.memolink,.btn .ext){font-size:14px}
+}
+@media (max-width:899px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#c5d3d0;--teal:#4fd0c0;--amber:#f0b462;--line:#3a4d4a}}
+@media (max-width:899px){:root[data-theme="dark"]{--muted:#c5d3d0;--teal:#4fd0c0;--amber:#f0b462;--line:#3a4d4a}}
 a.next.solo-next{text-decoration:none;margin-top:22px}
 @media (min-width:900px){
 .app{max-width:1080px;padding-inline:32px}
