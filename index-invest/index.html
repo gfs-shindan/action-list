@@ -2414,7 +2414,7 @@ function chapterView(){
   
   ${switchBroker()}
   <section class="howto"><h2>進め方</h2>${b4()}</section>
-  ${done?`<a class="next solo-next" href="../#t5"><span class="eyebrow">設定できたら（積立をしない方もこちら）</span><span class="t">つぎは：少額で投資家デビュー</span><span class="arrow">→</span></a>`:""}
+  ${done?`<a class="next solo-next" href="../first-buy/"><span class="eyebrow">設定できたら（積立をしない方もこちら）</span><span class="t">つぎは：少額で投資家デビュー</span><span class="arrow">→</span></a>`:""}
   <p class="small muted solo-all"><a href="../">アクションリスト全体を見る</a></p>`;
 }
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-mark]");if(a){S.ans[a.dataset.mark]="yes";save()}});
