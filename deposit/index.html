@@ -1157,6 +1157,22 @@ function tsuSteps(k){
     {t:"完了",b:`<p><b>「積立注文を受け付けました」</b>が出たら、設定は終わりです。あとから確かめるときは<b>「積立設定一覧へ」</b>を押します。</p>${F("s14","積立注文を受け付けました、の画面")}`,done:true}];
   }
   
+  if(k==="monex"){
+    const F=(n,alt)=>`<figure class="wzfig wzshot wide tsushot"><img src="${TIMG["mn"+n]}" alt="${alt}"></figure>`;
+    const G=list=>`<div class="wzgal tsugal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["mn"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
+    const note=t=>`<p class="small" style="background:var(--amber-soft);border-radius:8px;padding:8px 10px">${t}</p>`;
+    return [
+    {t:"ログインして「投信・積立」を押す",b:`${pre}<p>マネックス証券にログインし、上のメニューの<b>「投信・積立」</b>を押します。</p><p class="small muted">画像はパソコンの画面です。スマホは画面の見た目が違うので、ボタン名を目印に進めてください。</p><div class="acts">${extTab("https://www.monex.co.jp/","マネックス証券を開く","fill")}</div>${TAB_NOTE}${F(1,"上のメニューの投信・積立")}`},
+    {t:"積み立てるファンドを探す",b:`<p><b>「ファンドを探す」</b>の検索欄に、ファンド名を入れて探します。ランキングから探すこともできます。</p>${G([[2,"検索欄で探す"],[3,"ランキングから探す"]])}`},
+    {t:"一覧からファンド名を押す",b:`<p>探したファンドの<b>ファンド名</b>を押して、ファンドのページを開きます。</p>${F(4,"検索結果の一覧のファンド名")}<p class="small muted">投資信託の商品によっては、積立が使えないものもあります。</p>`},
+    {t:"「積立」を押す",b:`<p>ファンドのページの<b>「積立」</b>を押します。となりの「購入」は1回だけ買うボタンなので、間違えないようにします。</p>${F(5,"ファンドのページの積立ボタン")}`},
+    {t:"目論見書などの書面を確認する",b:`<p>書面名を押して内容を読み、<b>「確認しました」</b>を押します。一覧に戻ったら<b>「全て閲覧済み」</b>を押します。</p>${G([[7,"書面を読んで確認しました"],[6,"全て閲覧済みを押す"]])}${note("この確認は、<b>まだ読んでいない書面があるときだけ</b>出ます。出なければ次へ進みます。")}`},
+    {t:"引落方法を選ぶ",b:`<p>入金したお金から積み立てる場合は、<b>「証券総合取引口座」</b>を選びます。</p>${F(8,"引落方法の選択")}<p class="small muted">クレジットカードやポイントで積み立てる方法もあります。</p>`},
+    {t:"頻度・金額・口座区分を入力する",b:`<p>積立頻度は<b>「毎月」</b>を選び、積立日と金額を入力します。無理のない金額にしましょう。口座区分を選び、下の<b>「はい」</b>にチェックを入れて<b>「次へ（申込内容確認）」</b>を押します。</p>${F(9,"つみたて内容の入力画面")}${note("画像は「毎日」が選ばれた状態です。<b>「毎月」に変えると、入力欄の表示が変わります。</b>")}<p class="small muted">NISA口座がある方は、口座区分の表示が画像と違います。画面の案内に沿って選んでください。「つみたて定期自動入金」は任意です。</p>`},
+    {t:"内容を確認して「実行する」",b:`<p>内容と<b>初回買付予定日</b>を確かめ、いちばん下で<b>取引パスワード</b>を入力して<b>「実行する」</b>を押します。</p>${G([[10,"内容を確かめる"],[11,"パスワードを入れて実行する"]])}<p class="small muted">取引パスワードは、ログイン用とは別のパスワードです。画像の内容は一例です。</p>`},
+    {t:"完了",b:`<p><b>「申込みを受け付けました」</b>が出たら、設定は終わりです。<b>「積立申込状況」</b>で、内容を確かめておきます。</p>${F(12,"申込受付完了の画面")}`,done:true}];
+  }
+  
   if(k==="sbiweb"){
     const F=(n,alt)=>`<figure class="wzfig wzshot wide tsushot"><img src="${TIMG["w"+n]}" alt="${alt}"></figure>`;
     const G=list=>`<div class="wzgal tsugal">${list.map(([n,alt],i)=>`<figure><figcaption>${"①②③"[i]} ${alt}</figcaption><img src="${TIMG["w"+n]}" alt="${alt}"></figure>`).join("")}</div><p class="small muted">画像は横にスライドできます（全${list.length}枚）。</p>`;
@@ -1185,6 +1201,7 @@ function tsuSteps(k){
 }
 
 function tsuWizard(){
+  if(S.broker==="monex")return wizard("tsu-monex",tsuSteps("monex"));
   const web=S.tsuway==="web",sbi=S.broker==="sbi";
   const k=sbi?(web?"sbiweb":"sbi"):(web?"rakuten":"rakutenapp");
   return `<p class="small" style="margin:0 0 6px">どちらで設定しますか？</p><div class="wzdev" role="group" aria-label="設定の方法"><button data-tsuway="app" aria-pressed="${!web}">${sbi?"アプリで設定":"アプリ（iGrow）で設定"}</button><button data-tsuway="web" aria-pressed="${web}">サイトで設定</button></div>${wizard("tsu-"+k,tsuSteps(k))}`;
@@ -1201,7 +1218,7 @@ function b4(){
     ["あとは基本放置でOK","毎月自動で積み立てられます。銘柄・金額・日付はあとから変更できます。"]
   ];
   const done=(S.checks.t4||[]).length,left=st.length-done;
-  const wz=S.broker==="rakuten"||S.broker==="sbi";
+  const wz=["rakuten","sbi","monex"].includes(S.broker);
   return `${wz?kabuGuide("設定は一度きり、5〜10分で終わります。「次へ」を押しながら進めてみましょう",false):kabuGuide(left<=0?"設定おつかれさまでした！あとは毎月、自動で積み立てられます":done?`いい調子です。あと${left}ステップです`:"設定は一度きり、5〜10分で終わります。番号をタップしながら1つずつ進めてみましょう",left<=0)}
   <div class="help why"><b>なぜ、インデックス投資（積立）をするの？</b>
    <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
