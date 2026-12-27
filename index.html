@@ -2055,7 +2055,7 @@ const BROKERS={
     open:{sp:"https://official.gfs.tokyo/blog/how-to-open-monex-securities-account",vid:"https://gfs.tokyo/video/5189"},
     deposit:"https://info.monex.co.jp/beginner/flow/step3.html",tsu:"https://info.monex.co.jp/fund/tsumitate/flow.html",buy:"https://info.monex.co.jp/wankabu/index.html",buyName:"ワン株（1株から）",sell:"https://info.monex.co.jp/help/stock/order/below.html",sellName:"ワン株の売り方（「保有残高」の「売却」から）"}
 };
-const LINKS={accountVideo:"https://gfs.tokyo/video/5186",indexVideo:"https://www.youtube.com/watch?v=vfRDq4ocEtg",
+const LINKS={kabupita:"https://gfs.tokyo/video/7999?openExternalBrowser=1",kabumini:"https://gfs.tokyo/video/7998?openExternalBrowser=1",accountVideo:"https://gfs.tokyo/video/5186",indexVideo:"https://www.youtube.com/watch?v=vfRDq4ocEtg",
   firstBuy:"https://youtu.be/YZ2yOKOLwXI",lectures:"https://gfs.tokyo/search/lecture/",rakutenLive:"https://gfs.tokyo/video/7430",orderHow:"https://gfs.tokyo/video/5342",orderType:"https://gfs.tokyo/video/5343",rakutenLiveHisshu:"https://bcove.video/4h7cFiF",tradeFlow:"https://gfs.tokyo/video/1015",gfsEye:"https://gfs.tokyo/screening/"};
 
 const TASKS=[
@@ -2764,6 +2764,7 @@ function b5(){
     <li>自分で持つと、会社のニュースや値動きが身近になります</li></ul></div>
   <div class="block"><h3>まずは1本、動画を見て買ってみる</h3>
    <a class="vcard" href="${LINKS.firstBuy}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">これ1本でOK</span><b>少額投資のはじめかた</b><small>1株／金額指定の2種類、銘柄選びの考え方、購入の実演（楽天カブピタ）までカバー。</small></span></a>
+   ${!S.broker||S.broker==="rakuten"?`<a class="vcard" href="${LINKS.kabupita}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶピタッ」を少額から売買してみよう！</b><small>金額を指定して、少額から株を売り買いする方法です。</small></span></a><a class="vcard" href="${LINKS.kabumini}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶミニ」を少額から売買してみよう！</b><small>1株から株を売り買いする方法です。</small></span></a>`:""}
    ${!S.broker||S.broker==="rakuten"?`<div class="vcard alt vcard-2"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け・ライブ講義アーカイブ</span><b>楽天証券で株を買う操作を一緒にやってみよう</b><small>「かぶミニ」「かぶピタッ」で少額から買う流れを一緒に進めます。</small></span>
      <div class="acts">${ext(LINKS.rakutenLiveHisshu,"必修講義を受講中の方はこちら","fill")}${ext(LINKS.rakutenLive,"GFSの講義ページから見る","ghost")}</div>
      <p class="small muted">必修講義を受講中の方は、GFSの講義ページからは見られません。上のボタンから見てください。</p></div>`:""}</div>
