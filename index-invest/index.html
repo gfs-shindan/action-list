@@ -499,6 +499,7 @@ body.wide-ch .bk-launch .bk-go{display:inline-block;background:#fff;color:#0B7D6
 body.wide-ch .bk-launch:hover{filter:brightness(1.06)}
 body.wide-ch a.next.solo-next{max-width:none;margin:32px 0 0;padding:22px 28px}
 body.wide-ch a.next.solo-next .t{font-size:22px}
+body.wide-ch .howfig{max-width:640px;width:100%;margin-inline:auto}
 }
 }
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){body.wide-ch .app{zoom:1.15}}
@@ -2423,7 +2424,7 @@ function render(keepScroll){
   const t=TASKS.find(x=>x.id===current);
   if(current==="broker"){const h=brokerHost();$("#view").innerHTML=`<button class="back" data-go="t4">← 積立を設定するに戻る</button>`;$("#view").appendChild(h);if(!keepScroll&&bkApp)bkApp.open()}
   else $("#view").innerHTML=chapterView();
-  document.body.classList.toggle("wide-ch",current==="t1"||current==="t2"||current==="t4");document.body.classList.toggle("wide-t1",current==="t1");document.body.classList.toggle("wide-t2",current==="t2");
+  document.body.classList.toggle("wide-ch",/^t\d+$/.test(current));document.body.classList.toggle("wide-t1",current==="t1");document.body.classList.toggle("wide-t2",current==="t2");
   if(!keepScroll)window.scrollTo(0,0);
 }
 function go(id){current=id==="broker"?"broker":"t4";sheetId="";swOpen=false;try{history.replaceState(null,"",id&&id!=="home"?"#"+id:location.pathname+location.search)}catch(e){}render()}
