@@ -1362,7 +1362,7 @@ const BROKERS={
     deposit:"https://info.monex.co.jp/beginner/flow/step3.html",tsu:"https://info.monex.co.jp/fund/tsumitate/flow.html",buy:"https://info.monex.co.jp/wankabu/index.html",buyName:"ワン株（1株から）",sell:"https://info.monex.co.jp/help/stock/order/below.html",sellName:"ワン株の売り方（「保有残高」の「売却」から）"}
 };
 const LINKS={kabupita:"https://gfs.tokyo/video/7999?openExternalBrowser=1",kabumini:"https://gfs.tokyo/video/7998?openExternalBrowser=1",accountVideo:"https://gfs.tokyo/video/5186",indexVideo:"https://www.youtube.com/watch?v=vfRDq4ocEtg",
-  firstBuy:"https://youtu.be/YZ2yOKOLwXI",lectures:"https://gfs.tokyo/search/lecture/",rakutenLive:"https://gfs.tokyo/video/7430",orderHow:"https://gfs.tokyo/video/5342",orderType:"https://gfs.tokyo/video/5343",rakutenLiveHisshu:"https://bcove.video/4h7cFiF",tradeFlow:"https://gfs.tokyo/video/1015",gfsEye:"https://gfs.tokyo/screening/"};
+  firstBuy:"https://youtu.be/YZ2yOKOLwXI",lectures:"https://gfs.tokyo/search/lecture/",rakutenLive:"https://gfs.tokyo/video/7430",orderHow:"https://gfs.tokyo/video/5342",orderType:"https://gfs.tokyo/video/5343",tradeFlow:"https://gfs.tokyo/video/1015",gfsEye:"https://gfs.tokyo/screening/"};
 
 const TASKS=[
  {id:"t1",req:true,title:"メインの証券口座を決める",q:"メインで取引する証券口座を決めましたか？",yes:"決めた",no:"迷っている",
@@ -2110,11 +2110,11 @@ function buyFold(k,fig,where){return `<details class="fg depfold" data-depfold="
 function buyGuide(){
   const card=(name,links,note)=>`<div class="buyg"><b class="small">${esc(name)}の買い方</b>${note?`<p class="small" style="margin:0;background:var(--amber-soft);border-radius:8px;padding:8px 10px">${note}。</p>`:""}<div class="acts">${links.join("")}</div></div>`;
   const B=BROKERS[S.broker];
-  if(B)return card(B.name,[ext(B.buy,B.buyName,"fill"),B.buy2?ext(B.buy2,B.buy2Name,"ghost"):""],"")+(S.broker==="rakuten"?`<div class="block"><h3>楽天証券の買い方（iSPEED）</h3>${buyWizard("rakuten")}</div>`:S.broker==="sbi"?`<div class="block"><h3>SBI証券の買い方（株アプリ・S株）</h3>${buyWizard("sbi")}</div>`:"");
+  if(B)return (S.broker==="rakuten"?"":card(B.name,[ext(B.buy,B.buyName,"fill"),B.buy2?ext(B.buy2,B.buy2Name,"ghost"):""],""))+(S.broker==="rakuten"?`<div class="block"><h3>楽天証券の買い方（iSPEED）</h3>${buyWizard("rakuten")}</div>`:S.broker==="sbi"?`<div class="block"><h3>SBI証券の買い方（株アプリ・S株）</h3>${buyWizard("sbi")}</div>`:"");
   const k=isOther()?knownOther():null;
   if(k)return card(k.name,[k.buy?ext(k.buy,k.buyName?`${k.buyName}の買い方`:"株の買い方を見る","fill"):ext(k.url,"公式サイトを開く","fill")],k.buyNote||"");
   if(isOther())return `<p class="small muted" style="margin:0">「${esc(bname())} 株 買い方」で検索すると、手順のページが見つかります。</p>`;
-  return `<div class="buyg"><b class="small">証券会社ごとの1株からの買い方</b><div class="acts">${Object.values(BROKERS).map(b=>ext(b.buy,`${b.name}：${b.buyName}`,"ghost")).join("")}</div></div>${buyFold("rakuten",buyWizard("rakuten"),"iSPEED")}${buyFold("sbi",buyWizard("sbi"),"株アプリ・S株")}`;
+  return `<div class="buyg"><b class="small">証券会社ごとの1株からの買い方</b><div class="acts">${Object.entries(BROKERS).filter(([k])=>k!=="rakuten").map(([,b])=>ext(b.buy,`${b.name}：${b.buyName}`,"ghost")).join("")}</div></div>${buyFold("rakuten",buyWizard("rakuten"),"iSPEED")}${buyFold("sbi",buyWizard("sbi"),"株アプリ・S株")}`;
 }
 const WORRIES=[
  ["pick","どの銘柄を選べばいいかわからない",()=>pickQuiz()],
@@ -2128,8 +2128,7 @@ function b5(){
    <a class="vcard" href="${LINKS.firstBuy}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">これ1本でOK</span><b>少額投資のはじめかた</b><small>1株／金額指定の2種類、銘柄選びの考え方、購入の実演（楽天カブピタ）までカバー。</small></span></a>
    ${!S.broker||S.broker==="rakuten"?`<a class="vcard" href="${LINKS.kabupita}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶピタッ」を少額から売買してみよう！</b><small>金額を指定して、少額から株を売り買いする方法です。</small></span></a><a class="vcard" href="${LINKS.kabumini}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶミニ」を少額から売買してみよう！</b><small>1株から株を売り買いする方法です。</small></span></a>`:""}
    ${!S.broker||S.broker==="rakuten"?`<div class="vcard alt vcard-2"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け・ライブ講義アーカイブ</span><b>楽天証券で株を買う操作を一緒にやってみよう</b><small>「かぶミニ」「かぶピタッ」で少額から買う流れを一緒に進めます。</small></span>
-     <div class="acts">${ext(LINKS.rakutenLiveHisshu,"必修講義を受講中の方はこちら","fill")}${ext(LINKS.rakutenLive,"GFSの講義ページから見る","ghost")}</div>
-     <p class="small muted">必修講義を受講中の方は、GFSの講義ページからは見られません。上のボタンから見てください。</p></div>`:""}</div>
+     <div class="acts">${ext(LINKS.rakutenLive,"GFSの講義ページから見る","fill")}</div></div>`:""}</div>
   <div class="block"><h3>どこで止まっていますか？</h3>
    <div class="worry">${WORRIES.map(([k,t,f])=>`<button class="w" data-worry="${k}" aria-expanded="${S.worry===k}"><span>${t}</span><span class="pm">${S.worry===k?"−":"＋"}</span></button>${S.worry===k?`<div class="ans">${f()}</div>`:""}`).join("")}</div></div>
   ${orderTips()}`;
@@ -2447,7 +2446,7 @@ function chapterView(){
   const done=true;
   return `<div class="dhead"><div class="meta"><span class="chip req">少額で株を買う</span></div><h1>少額で投資家デビュー</h1></div>
   ${whyBox("t5")}
-  <div class="prelec-wrap"><div class="help prelec"><b>この章の前に見る講義</b><p class="small" style="margin:6px 0 10px">最初の1本を見てから、注文の画面に進むと迷いにくくなります。</p><div class="prelec-row"><span class="small muted">動画</span><a class="btn ghost" href="https://youtu.be/YZ2yOKOLwXI" target="_blank" rel="noopener" title="外のページを開きます">少額投資のはじめかた<span class="ext">↗</span></a><span class="small muted">1株／金額指定の2種類、銘柄選びの考え方、購入の実演までを1本で見られます。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5342" target="_blank" rel="noopener" title="外のページを開きます">株式の3つの注文方法<span class="ext">↗</span></a><span class="small muted">成行・指値など、注文方法の違いがわかります。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5343" target="_blank" rel="noopener" title="外のページを開きます">便利な3つの注文種別<span class="ext">↗</span></a><span class="small muted">注文画面に出てくる、便利な注文の種類を説明しています。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/7430" target="_blank" rel="noopener" title="外のページを開きます">楽天証券で株を買う操作を一緒にやってみよう（ライブ講義のアーカイブ）<span class="ext">↗</span></a><a class="btn fill" href="https://bcove.video/4h7cFiF" target="_blank" rel="noopener" title="外のページを開きます">必修講義を受講中の方はこちら<span class="ext">↗</span></a><span class="small muted">楽天証券を使う方向けです。必修講義を受講中の方は、GFSの講義ページからは見られないので、専用のリンクから見てください。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div></div>
+  <div class="prelec-wrap"><div class="help prelec"><b>この章の前に見る講義</b><p class="small" style="margin:6px 0 10px">最初の1本を見てから、注文の画面に進むと迷いにくくなります。</p><div class="prelec-row"><span class="small muted">動画</span><a class="btn ghost" href="https://youtu.be/YZ2yOKOLwXI" target="_blank" rel="noopener" title="外のページを開きます">少額投資のはじめかた<span class="ext">↗</span></a><span class="small muted">1株／金額指定の2種類、銘柄選びの考え方、購入の実演までを1本で見られます。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5342" target="_blank" rel="noopener" title="外のページを開きます">株式の3つの注文方法<span class="ext">↗</span></a><span class="small muted">成行・指値など、注文方法の違いがわかります。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/5343" target="_blank" rel="noopener" title="外のページを開きます">便利な3つの注文種別<span class="ext">↗</span></a><span class="small muted">注文画面に出てくる、便利な注文の種類を説明しています。</span></div><div class="prelec-row"><span class="small muted">GFSの講義</span><a class="btn ghost" href="https://gfs.tokyo/video/7430" target="_blank" rel="noopener" title="外のページを開きます">楽天証券で株を買う操作を一緒にやってみよう（ライブ講義のアーカイブ）<span class="ext">↗</span></a><span class="small muted">楽天証券を使う方向けです。</span></div><p class="small muted" style="margin:10px 0 0">講義をまだ見終わっていなくても、先に進んで大丈夫です。</p></div></div>
   ${switchBroker()}
   <section class="howto"><h2>進め方</h2>${b5()}</section>
   ${done?`<a class="next solo-next" href="../#t6" data-mark="t5"><span class="eyebrow">買えたら</span><span class="t">つぎは：個別株を売ってみる</span><span class="arrow">→</span></a>`:""}
