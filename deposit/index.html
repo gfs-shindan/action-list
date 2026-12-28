@@ -1344,12 +1344,17 @@ const WORRIES=[
 ];
 function b5(){
   return `${kabuGuide("まずは動画を1本見て、1株か100円から買ってみましょう。手が止まったら、下の「どこで止まっていますか？」から選んでください",false)}
-  <div class="help why"><b>なぜ、少額で株を買ってみるの？</b>
+  <div class="help why"><b>なぜ、株を買ってみるの？</b>
    <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>まずは、自分が使う証券会社のアプリやサイトで、<b>株の買い方を理解する</b>ためです</li>
     <li>講義で学んだことは、実際に注文してみると理解しやすくなります</li>
-    <li>少額なら、値下がりしても影響を小さくできます</li>
     <li>注文の操作に慣れておくと、次に買うときに迷いにくくなります</li>
-    <li>自分で持つと、会社のニュースや値動きが身近になります</li></ul></div>
+    <li>自分で持つと、会社のニュースや値動きが身近になります</li></ul>
+   <b style="display:block;margin-top:12px">なぜ、少額でやるの？</b>
+   <ul class="small" style="margin:6px 0 0;padding-left:1.3em">
+    <li>使うお金が多いほど利益も大きくなることがありますが、そのぶん<b>損をするリスクも大きく</b>なります</li>
+    <li>まずは少額で、<b>株価の値動きを体験する</b>ためです</li>
+    <li>少額なら、値下がりや操作の間違いがあっても、影響を小さくできます</li></ul></div>
   <div class="block"><h3>まずは1本、動画を見て買ってみる</h3>
    <a class="vcard" href="${LINKS.firstBuy}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">これ1本でOK</span><b>少額投資のはじめかた</b><small>1株／金額指定の2種類、銘柄選びの考え方、購入の実演（楽天カブピタ）までカバー。</small></span></a>
    ${!S.broker||S.broker==="rakuten"?`<a class="vcard" href="${LINKS.kabupita}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶピタッ」を少額から売買してみよう！</b><small>金額を指定して、少額から株を売り買いする方法です。</small></span></a><a class="vcard" href="${LINKS.kabumini}" target="_blank" rel="noopener"><span class="thumb"></span><span><span class="lbl">楽天証券の方向け</span><b>楽天証券「かぶミニ」を少額から売買してみよう！</b><small>1株から株を売り買いする方法です。</small></span></a>`:""}
